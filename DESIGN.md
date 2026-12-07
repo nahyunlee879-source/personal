@@ -1,3 +1,24 @@
+# NAYU / Open Studio — Edition 06
+## Current design contract
+Independent designer's builder portfolio plus a local-first software demonstration. Audience: builder-program reviewers and creative collaborators. Primary action: try Life Atelier; secondary: inspect actual source and explore the resource index. Preserve honest project statuses and never fabricate an AI model connection, client metrics or user research.
+
+Visual concept: an editorial studio field guide, not a generic SaaS page. Oversized typographic headline, a four-project interactive Studio Atlas with original workflow diagrams, a ruled project index, full-width ice-blue live workspace, rose case file, white/cool-gray resource library, charcoal closing. Colors: paper #f7f7fa, ink #222431, blue #425bc2, ice #dbe5f9, rose #f2dce9, mint #dceddf, lilac #e7e1f7, dark #262b3b. Heading Arial/Helvetica; system UI body; system mono for labels. No proprietary brand fonts. Spacing 4/8/12/16/24/32/48/64; 6px controls. Light mode only. Design variance 8/10; motion 4/10; density 4/10 portfolio, 7/10 app.
+
+## Source-to-implementation matrix
+- SaaS Builder UI Design and getdesign.md: explicit tokens, product classification, truthful storage states, responsive layouts.
+- Taste Skill 2.5.1, UIZZE and Impeccable: clear copy, real working app, product-specific diagrams, varied editorial sections, no fake metrics or nested decorative cards.
+- affectUI: transparent manual handoff and explicit context; no fake agent execution.
+- Emil, Make Interfaces Feel Better, Vercel: press feedback, keyboard focus, semantic inputs, reduced-motion fallbacks, 44px major controls.
+- Figma / Clay: separate pastel editorial grounds; Linear / Notion: compact workbench and labeled category colors. Adapted, not copied.
+- MotionSites / Scrolltide / 60fps: short project-selection transitions and a single entrance; no scroll hijacking or unrequested WebGL.
+- Footer Design / CTA Gallery: clear primary action, source link and back-to-top footer.
+- Lapa Ninja / FWA / Awwwards / Siteinspire / One Page Love / Behance and other visual sources: studio portfolio, actual process narrative, meaningful project links rather than repeated marketing cards.
+- All 57 provided resources appear in the searchable directory. They are external links, not installed tools or API integrations. Reference descriptions are concise classifications; live pricing and rights are not guaranteed.
+
+## Verification
+Preserved `nayu-focus-desk-v1` task storage and honest read/write states. Added a context field (session-only), Atlas switching and searchable resource index. Static source checks confirmed unique IDs, required task element references, 57 resources and original storage key. Automated Playwright browser smoke workflow covers four widths, horizontal overflow, interactions, persistence, export and corrupted storage; execution results must be checked in Actions. Official Taste Skill checker, independent visual critique and full accessibility review remain unexecuted unless separately documented. No external packages required by the website; Playwright is a test-only dependency in CI.
+
+## Previous design research and decisions
 # NAYU Builder Studio — design contract
 
 Audience: builder-program reviewers and creative collaborators. Primary task: understand the builder's work and try a genuine prototype immediately. Edition 05 classifies the site as software: a creative tool portfolio led by the working Life Atelier app. Cool paper, graphite primary controls, ice-blue product field, rose case-study section and a charcoal closing section; 6px controls, 12px workspace shell, 24px product field, pill-shaped marketing CTAs. No invented metrics or external imagery.
