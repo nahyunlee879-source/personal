@@ -1,3 +1,10 @@
+# Edition 07 — Soft Chrome / Creative Objects
+
+Current art direction replaces Edition 06's flat, rectangular editorial language at the user's request. Cool milky white with ice blue, petal pink, mint and lilac; deep ink for legibility. The signature is an original sculptural ribbon motif, with gradient-rendered metal and pearl surfaces, a curved exhibition niche, pill-shaped project selection, contrasting italic display type, varied project gallery proportions, and soft atmospheric section backgrounds. Gradients are purposeful visual identity and material rendering, not default decorative CTA gradients. Functional controls retain predictable shapes, clear labels and usable focus states.
+
+Four original inline SVG illustrations switch with the Studio Atlas: connected ribbon (Life Atelier), layered boards (Visual Atelier), language orbit (Language Lab), code object (Web experiments). They are concept illustrations, not product screenshots or evidence of completed projects. No externally generated or copied images, proprietary fonts, WebGL or paid libraries. Reduced-motion support retained. Existing tasks, storage key, context composer, filtering, export and 57-item library are preserved. Browser tests for Edition 06 previously passed; Edition 07 requires its own run. Full independent visual inspection remains open.
+
+## Earlier design contract and research
 # NAYU / Open Studio — Edition 06
 ## Current design contract
 Independent designer's builder portfolio plus a local-first software demonstration. Audience: builder-program reviewers and creative collaborators. Primary action: try Life Atelier; secondary: inspect actual source and explore the resource index. Preserve honest project statuses and never fabricate an AI model connection, client metrics or user research.
