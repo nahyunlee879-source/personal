@@ -1,3 +1,7 @@
+# Edition 08 — editorial previews, no decorative vector icons
+
+User feedback: previous vector icons felt artificial. Replaced the hero's four SVG sculptures and six project icons with a live read-only task preview (same data as the Focus Desk) and distinct typographic covers. Non-implemented projects are clearly marked as visual studies, not product screenshots. Preserve soft color and curved surfaces; no invented results or stock icons. The only remaining brand SVG is the small N monogram. No external image assets used. Browser QA for this edition is pending.
+
 # Edition 07 — Soft Chrome / Creative Objects
 
 Current art direction replaces Edition 06's flat, rectangular editorial language at the user's request. Cool milky white with ice blue, petal pink, mint and lilac; deep ink for legibility. The signature is an original sculptural ribbon motif, with gradient-rendered metal and pearl surfaces, a curved exhibition niche, pill-shaped project selection, contrasting italic display type, varied project gallery proportions, and soft atmospheric section backgrounds. Gradients are purposeful visual identity and material rendering, not default decorative CTA gradients. Functional controls retain predictable shapes, clear labels and usable focus states.
