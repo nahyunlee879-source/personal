@@ -1,45 +1,20 @@
-# NAYU / Builder Studio
+# NAYU / Open Studio
 
-Design-led, AI-assisted product experiments by an independent designer.
+[Open the studio](https://nahyunlee879-source.github.io/personal/) · [Design contract](DESIGN.md) · [Reference library](REFERENCES.md) · [Browser test runs](https://github.com/nahyunlee879-source/personal/actions)
 
-## Try the prototype
+An independent designer's AI-assisted builder portfolio. Edition 06 includes:
 
-Open [index.html](index.html) locally in a modern browser (download the file first), or serve the repository with `python -m http.server 8000` and open http://localhost:8000.
+- Studio Atlas: interactive project selection with original diagrams and truthful development stages.
+- Project index: working prototype, existing code and documented concepts.
+- Life Atelier Focus Desk v0.2: tasks, categories, filters, completion, local persistence, optional brief context, template-based prompt handoff and JSON export.
+- Case file: problem, design decisions, implementation and open questions.
+- Resource library: 57 searchable design skills, reference sites and external AI tools.
 
-The Life Atelier Focus Desk supports adding, completing and deleting tasks, category selection, completion tracking, browser-local persistence, JSON export and structured AI prompt handoffs. No server, account or API key is required. The prompt generator uses deterministic templates; it does not call an AI model. Grok integration is a proposed future step.
+## Run locally
+Serve the repository with `python -m http.server 8000`, then open http://localhost:8000. The website uses plain HTML, CSS and JavaScript; no accounts or API keys. Task data is stored under the existing browser-local key. Brief context is session-only. No analytics or automated external transmission. Grok is an external link; no AI model is integrated.
 
-## Selected work
+## Test
+GitHub Actions runs the browser smoke workflow. It checks widths 390, 768, 1024, 1440, project switching, resource filtering, task persistence, export and corrupted-storage handling. See Actions for actual results and screenshot artifacts. Do not treat a committed test as a passing test. The official Taste Skill checker and independent visual/accessibility audit are separate open tasks.
 
-| Project | Status |
-|---|---|
-| Life Atelier Focus Desk | New functional browser prototype |
-| [Interactive web experiments](https://github.com/nahyunlee879-source/ARMY_project_) | Existing source code, not independently runtime-tested |
-| [Designer workspace](https://github.com/nahyunlee879-source/project-for-designer) | Documented concept |
-| Language Lab | Planned concept |
-| Generative visual workflow | Exploration |
-| Creative agent toolkit | Proposed AI integration |
-
-## Architecture
-
-Single static HTML file with responsive CSS and vanilla JavaScript. LocalStorage stores tasks on the user's device. No analytics or automatic data transmission. The user may voluntarily copy generated prompts to an external AI assistant.
-
-## Publish
-
-In this repository, open Settings → Pages → Build and deployment → Deploy from a branch → main → /(root) → Save. Once GitHub reports successful deployment, use the published Pages URL. Deployment is not confirmed by this repository alone.
-
-## Manual smoke test
-
-- Add a task, select a category, complete it and verify progress.
-- Reload and verify persistence.
-- Switch brief type and verify the text changes.
-- Export JSON and verify the task list.
-- Delete a task and reset sample tasks.
-- Check mobile layout and keyboard navigation.
-
-These checks are a test checklist, not a claim of completed browser testing.
-
-## Roadmap
-
-Validate the prototype, then explore a server-side Grok API integration with protected credentials and explicit consent before transmitting user data.
-
-This portfolio and its new demo were created with AI-assisted coding. Project status labels distinguish working source, concepts and proposed integrations.
+## Deployment
+GitHub Pages publishes the main branch. Verify the active deployment before sharing the URL. Resources are external references; service availability, price and commercial rights can change.
