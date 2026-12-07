@@ -1,6 +1,6 @@
 # NAYU Builder Studio — design contract
 
-Audience: builder-program reviewers and creative collaborators. Primary task: understand the builder's work and try a genuine prototype immediately. Edition 03.1 is a typographic editorial studio index with an oversized NAYU masthead and a full-width periwinkle featured lab. Use cool paper, ink and a single indigo accent; restrained surfaces; 4px controls, 8px workspace shell; light mode only. No decorative gradient or invented metrics.
+Audience: builder-program reviewers and creative collaborators. Primary task: understand the builder's work and try a genuine prototype immediately. Edition 04 classifies the site as software: a creative tool portfolio led by the working Life Atelier app. Cool paper, cobalt, and a midnight closing section; 6px controls and 12px workspace shell. No invented metrics or external imagery.
 
 ## Reference-driven decisions
 
@@ -17,12 +17,12 @@ Audience: builder-program reviewers and creative collaborators. Primary task: un
 ## Product and design parameters
 
 - Product type: creative portfolio and local-first productivity tool, not a generic SaaS sales page.
-- Style: expressive editorial masthead, restrained functional workbench.
+- Style: product-led software hero, aligned archive, restrained functional workbench.
 - DESIGN_VARIANCE: 8/10 (portfolio), 4/10 (workspace).
 - MOTION_INTENSITY: 3/10.
 - VISUAL_DENSITY: 4/10 (portfolio), 7/10 (workspace).
-- Typography: Arial/Helvetica heading, system UI body, system monospace.
-- Tokens: primitive values → semantic role aliases → component aliases; spacing scale 4/8/12/16/24/32/48px, radius 4/8px. Motion and workspace shadow tokens.
+- Typography: Arial/Helvetica heading, system UI body, system monospace (no external font request).
+- Tokens: primitive values → semantic role aliases → component aliases; spacing scale 4/8/12/16/24/32/48px, radius 6/12px. Motion and workspace shadow tokens.
 - Theme: light-only; no dark theme claimed.
 - Existing stack: static HTML/CSS/JavaScript. No framework migration.
 - Honest states: first visit shows labeled sample tasks; saved empty list remains empty; read failure blocks mutation and presents retry instead of pretending there are zero tasks; write failure retains the session and allows retry or JSON export. Saved status follows a successful localStorage call only.
@@ -30,7 +30,7 @@ Audience: builder-program reviewers and creative collaborators. Primary task: un
 
 ## Review checklist
 
-- [x] Source updated: actual workspace in the featured lab immediately after the masthead, project status labels, no decorative orb or repeated project cards.
+- [x] Source updated: actual workspace in the first-screen hero, project status labels, no decorative orb or repeated project cards.
 - [x] Source updated: 44px main action targets, explicit motion preferences, keyboard focus restoration, empty state and delete confirmation.
 - [x] Source updated: semantic storage states, retry controls, CSS role tokens and mobile-first responsive overrides.
 - [ ] Browser smoke test at desktop and mobile widths, including keyboard navigation, long task names, persistence, copy and JSON export.
@@ -38,3 +38,9 @@ Audience: builder-program reviewers and creative collaborators. Primary task: un
 - [ ] Actual Grok integration with server-side secret handling and explicit consent.
 
 The eight references were consulted for principles, not installed as executable dependencies. No paid reference catalog or component library was used. This is a static, dependency-free project; the local prompt generator is not an AI model.
+
+## Taste Skill 2.5.1 — Edition 04 review
+
+Source: [original SKILL.md](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md). Kind: software. Main action: try the focus desk. Page sequence: live software hero → project archive → closing/roadmap. Consistent content edges, screen-height targets (grow with content rather than clip), one-time hero entrance, reduced-motion fallback, and real working UI rather than decorative mockups. Copy states the audience, the functioning prototype and local operation; planned integrations are labeled as plans.
+
+Manual adaptation only: the official palette/layout dealers, asset kit, checker and finish gate were not installed or executed. No claim of official GATE PASS, screenshot inspection, or full compliance. No photographs or WebGL were added because this is a software portfolio with an actual live app, not a physical-product or place website. Existing data and honest-state logic are preserved. Browser visual and interaction testing remains open.
