@@ -1,6 +1,6 @@
 # NAYU Builder Studio — design contract
 
-Audience: builder-program reviewers and creative collaborators. Primary task: understand the builder's work and try a genuine prototype immediately. Edition 03 is a typographic editorial studio index with an oversized NAYU masthead and a full-width periwinkle featured lab. Use cool paper, ink and a single indigo accent; restrained surfaces; 4px controls, 8px workspace shell. No decorative gradient or invented metrics.
+Audience: builder-program reviewers and creative collaborators. Primary task: understand the builder's work and try a genuine prototype immediately. Edition 03.1 is a typographic editorial studio index with an oversized NAYU masthead and a full-width periwinkle featured lab. Use cool paper, ink and a single indigo accent; restrained surfaces; 4px controls, 8px workspace shell; light mode only. No decorative gradient or invented metrics.
 
 ## Reference-driven decisions
 
@@ -12,12 +12,29 @@ Audience: builder-program reviewers and creative collaborators. Primary task: un
 - [Impeccable](https://github.com/pbakaus/impeccable): reduce visual noise and nested containers; audit responsive layout, copy, contrast and edge cases before release.
 - [Make Interfaces Feel Better](https://github.com/jakubkrehel/make-interfaces-feel-better): improve type balance, tabular numerals, hit areas, surfaces and hover feedback.
 
+- [SaaS Builder / UI Design](https://github.com/MartinOlivero/saas-builder/blob/main/skills/ui-design/SKILL.md): establish product classification and design system before implementation; separate known empty states from unknown or failed reads and distinguish confirmed persistence from an attempted write.
+
+## Product and design parameters
+
+- Product type: creative portfolio and local-first productivity tool, not a generic SaaS sales page.
+- Style: expressive editorial masthead, restrained functional workbench.
+- DESIGN_VARIANCE: 8/10 (portfolio), 4/10 (workspace).
+- MOTION_INTENSITY: 3/10.
+- VISUAL_DENSITY: 4/10 (portfolio), 7/10 (workspace).
+- Typography: Arial/Helvetica heading, system UI body, system monospace.
+- Tokens: primitive values → semantic role aliases → component aliases; spacing scale 4/8/12/16/24/32/48px, radius 4/8px. Motion and workspace shadow tokens.
+- Theme: light-only; no dark theme claimed.
+- Existing stack: static HTML/CSS/JavaScript. No framework migration.
+- Honest states: first visit shows labeled sample tasks; saved empty list remains empty; read failure blocks mutation and presents retry instead of pretending there are zero tasks; write failure retains the session and allows retry or JSON export. Saved status follows a successful localStorage call only.
+- Responsive: mobile base with min-width enhancements; validate in a browser before claiming accessibility compliance.
+
 ## Review checklist
 
 - [x] Source updated: actual workspace in the featured lab immediately after the masthead, project status labels, no decorative orb or repeated project cards.
 - [x] Source updated: 44px main action targets, explicit motion preferences, keyboard focus restoration, empty state and delete confirmation.
+- [x] Source updated: semantic storage states, retry controls, CSS role tokens and mobile-first responsive overrides.
 - [ ] Browser smoke test at desktop and mobile widths, including keyboard navigation, long task names, persistence, copy and JSON export.
 - [ ] Independent visual critique against real reference screens and accessibility audit.
 - [ ] Actual Grok integration with server-side secret handling and explicit consent.
 
-The seven references were consulted for principles, not installed as executable dependencies. No paid reference catalog or component library was used. This is a static, dependency-free project; the local prompt generator is not an AI model.
+The eight references were consulted for principles, not installed as executable dependencies. No paid reference catalog or component library was used. This is a static, dependency-free project; the local prompt generator is not an AI model.
