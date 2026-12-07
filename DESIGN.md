@@ -1,6 +1,6 @@
 # NAYU Builder Studio — design contract
 
-Audience: builder-program reviewers and creative collaborators. Primary task: understand the builder's work and try a genuine prototype immediately. The design is a light editorial portfolio with a functional product preview, not a generic SaaS landing page. Use cool off-white, ink and a muted plum accent; restrained surfaces; 6px controls, 10px workspace shell. No decorative gradient or invented metrics.
+Audience: builder-program reviewers and creative collaborators. Primary task: understand the builder's work and try a genuine prototype immediately. Edition 03 is a typographic editorial studio index with an oversized NAYU masthead and a full-width periwinkle featured lab. Use cool paper, ink and a single indigo accent; restrained surfaces; 4px controls, 8px workspace shell. No decorative gradient or invented metrics.
 
 ## Reference-driven decisions
 
@@ -14,7 +14,7 @@ Audience: builder-program reviewers and creative collaborators. Primary task: un
 
 ## Review checklist
 
-- [x] Source updated: actual workspace in hero, project status labels, no decorative orb or repeated project cards.
+- [x] Source updated: actual workspace in the featured lab immediately after the masthead, project status labels, no decorative orb or repeated project cards.
 - [x] Source updated: 44px main action targets, explicit motion preferences, keyboard focus restoration, empty state and delete confirmation.
 - [ ] Browser smoke test at desktop and mobile widths, including keyboard navigation, long task names, persistence, copy and JSON export.
 - [ ] Independent visual critique against real reference screens and accessibility audit.
