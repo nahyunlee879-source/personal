@@ -1,6 +1,6 @@
 # NAYU Builder Studio — design contract
 
-Audience: builder-program reviewers and creative collaborators. Primary task: understand the builder's work and try a genuine prototype immediately. Edition 04 classifies the site as software: a creative tool portfolio led by the working Life Atelier app. Cool paper, cobalt, and a midnight closing section; 6px controls and 12px workspace shell. No invented metrics or external imagery.
+Audience: builder-program reviewers and creative collaborators. Primary task: understand the builder's work and try a genuine prototype immediately. Edition 05 classifies the site as software: a creative tool portfolio led by the working Life Atelier app. Cool paper, graphite primary controls, ice-blue product field, rose case-study section and a charcoal closing section; 6px controls, 12px workspace shell, 24px product field, pill-shaped marketing CTAs. No invented metrics or external imagery.
 
 ## Reference-driven decisions
 
@@ -44,3 +44,14 @@ The eight references were consulted for principles, not installed as executable 
 Source: [original SKILL.md](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md). Kind: software. Main action: try the focus desk. Page sequence: live software hero → project archive → closing/roadmap. Consistent content edges, screen-height targets (grow with content rather than clip), one-time hero entrance, reduced-motion fallback, and real working UI rather than decorative mockups. Copy states the audience, the functioning prototype and local operation; planned integrations are labeled as plans.
 
 Manual adaptation only: the official palette/layout dealers, asset kit, checker and finish gate were not installed or executed. No claim of official GATE PASS, screenshot inspection, or full compliance. No photographs or WebGL were added because this is a software portfolio with an actual live app, not a physical-product or place website. Existing data and honest-state logic are preserved. Browser visual and interaction testing remains open.
+
+## Edition 05 — getdesign.md reference synthesis
+
+The reference collection is third-party analysis, not a brand's official system. Sources inspected: [Figma](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/figma/DESIGN.md), [Linear](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/linear.app/DESIGN.md), [Notion](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/notion/DESIGN.md), [Clay](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/clay/DESIGN.md). The Clay catalogue summary describes a creative agency while the repository document describes Clay.com, a GTM data platform; use only the latter's color-block principle, not an assumed agency identity. Notion's catalogue summary also differs from the latest repository document; use the documented category tints rather than assuming serif headings.
+
+- Figma: monochrome controls plus distinct pastel narrative fields; applied to marketing CTAs, ice-blue product field and rose case study.
+- Linear: restrained workspace chrome, thin dividers, consistent small control sizes; retained in the functional workspace.
+- Notion: readable pastel category properties; adapted to Design (rose), Learning (mint), Build (sky), Research (lilac), with visible text labels independent of color.
+- Clay: section-level flat color blocks, not copied artwork or warm cream palette.
+
+NAYU palette (original adaptation): canvas #fcfcfd, text #22232b, primary #242630, hover #454853, product sky #dce8f9, narrative rose #f4e2eb, mint #dceee6, lilac #e9e3f5, closing #252933. Maintain system font stacks; no proprietary brand fonts. Marketing controls may be pill-shaped; task controls remain compact. Preserve task storage, filtering, prompt handoff and export. No external package installed, no automatic import replacing the existing design contract. Source checks only; browser QA and official design.md lint remain open.
