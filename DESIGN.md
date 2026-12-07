@@ -1,3 +1,7 @@
+# Edition 09 — layered editorial imagery
+
+Responds to the user's clarification: improve visual quality rather than remove visual elements. The homepage uses licensed third-party 3D renders, integrated with a layered live read-only task preview, project-specific typographic compositions, asymmetric gallery treatments and restrained hover motion. The image compositions are editorial visual studies, not representations of the user's completed projects. The live data continues to come from the original Focus Desk storage. Assets are served from Unsplash's CDN, with CSS color fallback if unavailable; not independently hosted. Credits: [Muriel Liu](https://unsplash.com/photos/dstk031lVXY), [Christian Boragine](https://unsplash.com/photos/J0TVQwQ0wqE), [Unsplash License](https://unsplash.com/license). No proprietary brand assets or generated SVG sculptures were added. Edition 09 browser verification and image delivery checks remain pending until Actions confirms them.
+
 # Edition 08 — editorial previews, no decorative vector icons
 
 User feedback: previous vector icons felt artificial. Replaced the hero's four SVG sculptures and six project icons with a live read-only task preview (same data as the Focus Desk) and distinct typographic covers. Non-implemented projects are clearly marked as visual studies, not product screenshots. Preserve soft color and curved surfaces; no invented results or stock icons. The only remaining brand SVG is the small N monogram. No external image assets used. Browser QA for this edition is pending.
