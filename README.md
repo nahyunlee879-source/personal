@@ -2,10 +2,10 @@
 
 [Open the studio](https://nahyunlee879-source.github.io/personal/) · [Design contract](DESIGN.md) · [Reference library](REFERENCES.md) · [Browser test runs](https://github.com/nahyunlee879-source/personal/actions)
 
-An independent designer's AI-assisted builder portfolio. Edition 06 includes:
+An independent designer's AI-assisted builder portfolio. Edition 07 includes:
 
-- Studio Atlas: interactive project selection with original diagrams and truthful development stages.
-- Project index: working prototype, existing code and documented concepts.
+- Studio Atlas: interactive project selection with four original sculptural SVG concept illustrations and truthful development stages.
+- Project gallery: working prototype, existing code and documented concepts, presented with original visual motifs.
 - Life Atelier Focus Desk v0.2: tasks, categories, filters, completion, local persistence, optional brief context, template-based prompt handoff and JSON export.
 - Case file: problem, design decisions, implementation and open questions.
 - Resource library: 57 searchable design skills, reference sites and external AI tools.
