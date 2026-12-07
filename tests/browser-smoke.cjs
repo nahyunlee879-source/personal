@@ -30,7 +30,7 @@ const assert = require('node:assert/strict');
       assert.match(await page.locator('#prompt').textContent(),/Accessible design for students/);
       assert.match(await page.locator('#prompt').textContent(),/Browser QA task/);
       await page.locator('#task-view').selectOption('open');
-      await page.getByLabel('Browser QA task',{exact:true}).check();
+      await page.getByLabel('Browser QA task',{exact:true}).click();
       assert.equal(await page.getByLabel('Browser QA task',{exact:true}).count(),0);
       await page.reload();
       assert.ok(await page.getByLabel('Browser QA task',{exact:true}).isChecked());
