@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="glass">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="2.2.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NAYU Lang v2.2 — 우리만의 언어앱</title>
+  <meta name="description" content="독일어·영어·프랑스어·중국어 공식 무료 콘텐츠를 A0 입문부터 10분씩, 3D 루아와 함께. 5분 스와이프·문맥 빈칸·받아쓰기·병렬 읽기 리더·학습 잔디·주간 플래너까지 — 틀린 것만 다시 만나는 한국어 우선 개인 언어 학습 PWA (v2.2).">
+  <meta name="color-scheme" content="dark light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NAYU Lang">
+  <meta name="theme-color" content="#12101c">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">본문으로 건너뛰기</a>
+
+  <header class="topbar" id="topbar">
+    <button class="brand" id="brandBtn" aria-label="홈으로">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-text"><b>NAYU</b><small>Lang</small></span>
+    </button>
+    <div class="top-right">
+      <span class="top-date" id="topDate"></span>
+      <span class="net-dot" id="netDot" title="온라인"></span>
+      <button class="icon-btn" id="installBtn" hidden title="앱으로 설치" aria-label="앱으로 설치">⤓</button>
+      <button class="icon-btn" id="themeBtn" title="무드 테마 바꾸기" aria-label="무드 테마 바꾸기"></button>
+    </div>
+  </header>
+
+  <main id="view" class="view-root" tabindex="-1">
+    <div class="boot-loading">
+      <div class="boot-mark">N</div>
+      <p>오늘의 10분을 준비하는 중…</p>
+    </div>
+  </main>
+
+  <nav id="tabbar" class="tabbar" aria-label="주요 탭"></nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <noscript>이 앱은 JavaScript가 필요해요.</noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1145 @@
+{
+ "meta": {
+  "app": "nayu-lang",
+  "reader_version": 1,
+  "built_at": "2026-12-22T18:00:00+09:00",
+  "note": "NAYU Lang v2.2 병렬 읽기 리더용 오리지널 미니 스토리. 독일어 7(워홀·미술사·일상) · 영어 4(외주·미술사) · 프랑스어 4 · 중국어 4 = 19편. 외부 저작물 복제 없음(학습용 신규 작성).",
+  "counts": {
+   "stories": 19,
+   "by_lang": {
+    "de": 7,
+    "en": 4,
+    "fr": 4,
+    "zh": 4
+   },
+   "sentences": 95
+  }
+ },
+ "stories": [
+  {
+   "id": "rd_de_a0_01",
+   "lang": "de",
+   "cefr": "A0",
+   "topic": "자기소개",
+   "title": "Hallo, ich bin Lina.",
+   "title_ko": "안녕, 나는 리나야.",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "Hallo! Ich bin Lina.",
+     "ko": "안녕! 나는 리나야."
+    },
+    {
+     "text": "Ich komme aus Korea.",
+     "ko": "나는 한국에서 왔어."
+    },
+    {
+     "text": "Ich wohne jetzt in Berlin.",
+     "ko": "나는 지금 베를린에 살아."
+    },
+    {
+     "text": "Ich lerne jeden Tag Deutsch.",
+     "ko": "나는 매일 독일어를 배워."
+    },
+    {
+     "text": "Das ist mein Kaffee.",
+     "ko": "이건 내 커피야."
+    }
+   ],
+   "gloss": {
+    "hallo": "안녕",
+    "ich": "나",
+    "bin": "~이다 (1인칭)",
+    "lina": "리나 (이름)",
+    "komme": "오다",
+    "aus": "~에서, ~출신",
+    "korea": "한국",
+    "wohne": "살다",
+    "jetzt": "지금",
+    "in": "~안에",
+    "berlin": "베를린",
+    "lerne": "배우다",
+    "jeden": "매일의",
+    "tag": "날",
+    "deutsch": "독일어",
+    "das": "이것 (중성)",
+    "ist": "~이다",
+    "mein": "나의",
+    "kaffee": "커피"
+   }
+  },
+  {
+   "id": "rd_de_a0_02",
+   "lang": "de",
+   "cefr": "A0",
+   "topic": "장보기",
+   "title": "Im Supermarkt",
+   "title_ko": "슈퍼마켓에서",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "Ich gehe in den Supermarkt.",
+     "ko": "나는 슈퍼마켓에 가."
+    },
+    {
+     "text": "Ich kaufe Brot und Milch.",
+     "ko": "나는 빵과 우유를 사."
+    },
+    {
+     "text": "Das Brot kostet zwei Euro.",
+     "ko": "빵은 2유로야."
+    },
+    {
+     "text": "Die Milch ist im Kühlschrank.",
+     "ko": "우유는 냉장고에 있어."
+    },
+    {
+     "text": "Ich bezahle mit Karte.",
+     "ko": "나는 카드로 계산해."
+    }
+   ],
+   "gloss": {
+    "ich": "나",
+    "gehe": "가다",
+    "in": "~안에",
+    "den": "그 (남성 4격 관사)",
+    "supermarkt": "슈퍼마켓",
+    "kaufe": "사다",
+    "brot": "빵",
+    "und": "그리고",
+    "milch": "우유",
+    "das": "그 (중성 관사)",
+    "kostet": "가격이 ~이다",
+    "zwei": "둘",
+    "euro": "유로",
+    "die": "그 (여성 관사)",
+    "ist": "~이다",
+    "im": "~안에 (남성·중성 3격)",
+    "kühlschrank": "냉장고",
+    "bezahle": "지불하다",
+    "mit": "~로, ~와 함께",
+    "karte": "카드"
+   }
+  },
+  {
+   "id": "rd_de_a0p_01",
+   "lang": "de",
+   "cefr": "A0+",
+   "topic": "하루 일과",
+   "title": "Mein Tag",
+   "title_ko": "나의 하루",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "Ich stehe um sieben Uhr auf.",
+     "ko": "나는 7시에 일어나."
+    },
+    {
+     "text": "Dann frühstücke ich mit meiner Familie.",
+     "ko": "그다음 가족과 아침을 먹어."
+    },
+    {
+     "text": "Um neun Uhr fahre ich zur Arbeit.",
+     "ko": "9시에 일하러 가."
+    },
+    {
+     "text": "Abends koche ich Nudeln.",
+     "ko": "저녁에는 국수를 끓여."
+    },
+    {
+     "text": "Um elf Uhr schlafe ich.",
+     "ko": "11시에 자."
+    }
+   ],
+   "gloss": {
+    "ich": "나",
+    "stehe": "서다 (aufstehen: 일어나다)",
+    "auf": "위로 (분리동사 aufstehen)",
+    "um": "~시에",
+    "sieben": "일곱",
+    "uhr": "시, 시계",
+    "dann": "그다음",
+    "frühstücke": "아침을 먹다",
+    "mit": "~와 함께",
+    "meiner": "나의 (여성 3격)",
+    "familie": "가족",
+    "neun": "아홉",
+    "fahre": "가다 (이동)",
+    "zur": "~로 (여성 3격)",
+    "arbeit": "일, 직장",
+    "abends": "저녁에",
+    "koche": "요리하다",
+    "nudeln": "국수 (복수)",
+    "elf": "열하나",
+    "schlafe": "자다"
+   }
+  },
+  {
+   "id": "rd_de_a1_01",
+   "lang": "de",
+   "cefr": "A1",
+   "topic": "워홀 행정",
+   "title": "Anmeldung beim Bürgeramt",
+   "title_ko": "주민센터에서 주소 등록",
+   "minutes": 3,
+   "sentences": [
+    {
+     "text": "Am Montag gehe ich zum Bürgeramt.",
+     "ko": "월요일에 나는 주민센터에 가."
+    },
+    {
+     "text": "Ich brauche einen Termin.",
+     "ko": "나는 예약이 필요해."
+    },
+    {
+     "text": "Die Frau am Schalter sagt: „Ihre Papiere, bitte.“",
+     "ko": "창구 직원이 말해. \"서류 주세요.\""
+    },
+    {
+     "text": "Ich gebe ihr meinen Pass und den Mietvertrag.",
+     "ko": "나는 그녀에게 여권과 임대차 계약서를 줘."
+    },
+    {
+     "text": "Nach zwei Wochen kommt meine Meldebescheinigung.",
+     "ko": "2주 뒤에 주소 등록 증명서가 와."
+    }
+   ],
+   "gloss": {
+    "am": "~에 (요일)",
+    "montag": "월요일",
+    "gehe": "가다",
+    "ich": "나",
+    "zum": "~로 (남성·중성 3격)",
+    "bürgeramt": "주민센터",
+    "brauche": "필요로 하다",
+    "einen": "하나의 (남성 4격)",
+    "termin": "예약, 약속",
+    "die": "그 (여성 관사)",
+    "frau": "여성, (여성) 직원",
+    "schalter": "창구",
+    "sagt": "말하다",
+    "ihre": "당신의",
+    "papiere": "서류 (복수)",
+    "bitte": "부탁합니다, 제발",
+    "gebe": "주다",
+    "ihr": "그녀에게",
+    "meinen": "나의 (남성 4격)",
+    "pass": "여권",
+    "und": "그리고",
+    "den": "그 (남성 4격 관사)",
+    "mietvertrag": "임대차 계약서",
+    "nach": "~뒤에",
+    "zwei": "둘",
+    "wochen": "주 (복수)",
+    "kommt": "오다",
+    "meine": "나의 (여성)",
+    "meldebescheinigung": "주소 등록 증명서"
+   }
+  },
+  {
+   "id": "rd_de_a1_02",
+   "lang": "de",
+   "cefr": "A1",
+   "topic": "미술사",
+   "title": "Im Museum",
+   "title_ko": "미술관에서",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "Das Museum ist heute geöffnet.",
+     "ko": "미술관은 오늘 문을 열어."
+    },
+    {
+     "text": "Im ersten Saal hängen Bilder aus dem Barock.",
+     "ko": "첫 번째 전시실에는 바로크 시대 그림이 걸려 있어."
+    },
+    {
+     "text": "Der Kurator erklärt die Geschichte der Ausstellung.",
+     "ko": "큐레이터가 전시의 역사를 설명해."
+    },
+    {
+     "text": "Ich schaue lange auf ein Porträt.",
+     "ko": "나는 한 초상화를 오래 바라봐."
+    },
+    {
+     "text": "Am Ende kaufe ich eine Postkarte.",
+     "ko": "마지막에 나는 엽서 한 장을 사."
+    }
+   ],
+   "gloss": {
+    "das": "그 (중성 관사)",
+    "museum": "미술관",
+    "ist": "~이다",
+    "heute": "오늘",
+    "geöffnet": "열려 있는",
+    "im": "~안에 (남성·중성 3격)",
+    "ersten": "첫 번째",
+    "saal": "전시실, 홀",
+    "hängen": "걸려 있다",
+    "bilder": "그림 (복수)",
+    "aus": "~에서",
+    "dem": "그 (남성 3격 관사)",
+    "barock": "바로크",
+    "der": "그 (남성 관사 또는 여성 2격)",
+    "kurator": "큐레이터",
+    "erklärt": "설명하다",
+    "die": "그 (여성 관사)",
+    "geschichte": "역사, 이야기",
+    "ausstellung": "전시회",
+    "ich": "나",
+    "schaue": "바라보다",
+    "lange": "오래",
+    "auf": "~을 향해",
+    "ein": "하나의",
+    "porträt": "초상화",
+    "am": "~에 (an+dem)",
+    "ende": "끝",
+    "kaufe": "사다",
+    "eine": "하나의 (여성)",
+    "postkarte": "엽서"
+   }
+  },
+  {
+   "id": "rd_de_a2_01",
+   "lang": "de",
+   "cefr": "A2",
+   "topic": "유학·예술경영",
+   "title": "Bewerbung für ein Praktikum",
+   "title_ko": "인턴십 지원",
+   "minutes": 3,
+   "sentences": [
+    {
+     "text": "Ich habe eine Stelle als Praktikantin im Kunstverein gefunden.",
+     "ko": "나는 미술협회에서 인턴 자리를 찾았어."
+    },
+    {
+     "text": "Dafür schreibe ich einen Lebenslauf und ein Motivationsschreiben.",
+     "ko": "그래서 이력서와 지원 동기서를 써."
+    },
+    {
+     "text": "Im Schreiben erkläre ich, warum ich mich für Kunstmanagement interessiere.",
+     "ko": "지원서에서 내가 왜 예술경영에 관심이 있는지 설명해."
+    },
+    {
+     "text": "Zwei Wochen später bekomme ich eine Einladung zum Gespräch.",
+     "ko": "2주 뒤에 면접 초대를 받아."
+    },
+    {
+     "text": "Ich bin nervös, aber auch sehr glücklich.",
+     "ko": "나는 긴장되지만 아주 기뻐."
+    }
+   ],
+   "gloss": {
+    "ich": "나",
+    "habe": "가지다, ~했다 (완료)",
+    "eine": "하나의 (여성)",
+    "stelle": "자리, 직책",
+    "als": "~로서",
+    "praktikantin": "인턴 (여성)",
+    "im": "~에서 (in+dem)",
+    "kunstverein": "미술협회",
+    "gefunden": "찾은 (finden의 과거분사)",
+    "dafür": "그래서",
+    "schreibe": "쓰다",
+    "einen": "하나의 (남성 4격)",
+    "lebenslauf": "이력서",
+    "und": "그리고",
+    "ein": "하나의 (중성)",
+    "motivationsschreiben": "지원 동기서",
+    "erkläre": "설명하다",
+    "warum": "왜",
+    "mich": "나를",
+    "für": "~에 대해",
+    "kunstmanagement": "예술경영",
+    "interessiere": "관심을 가지다",
+    "zwei": "둘",
+    "wochen": "주 (복수)",
+    "später": "후에",
+    "bekomme": "받다",
+    "einladung": "초대",
+    "zum": "~로 (zu+dem)",
+    "gespräch": "면접, 대화",
+    "bin": "~이다 (1인칭)",
+    "nervös": "긴장한",
+    "aber": "하지만",
+    "auch": "또한",
+    "sehr": "매우",
+    "glücklich": "행복한"
+   }
+  },
+  {
+   "id": "rd_de_a2_02",
+   "lang": "de",
+   "cefr": "A2",
+   "topic": "워홀 주거",
+   "title": "Wohnungssuche in Berlin",
+   "title_ko": "베를린에서 집 구하기",
+   "minutes": 3,
+   "sentences": [
+    {
+     "text": "Die Wohnungssuche in Berlin ist nicht leicht.",
+     "ko": "베를린에서 집 구하기는 쉽지 않아."
+    },
+    {
+     "text": "Viele Menschen bewerben sich auf dieselbe Wohnung.",
+     "ko": "많은 사람이 같은 집에 지원해."
+    },
+    {
+     "text": "Ich schreibe dem Vermieter eine kurze Nachricht.",
+     "ko": "나는 집주인에게 짧은 메시지를 써."
+    },
+    {
+     "text": "Ich stelle mich vor und sage, dass ich ruhig und zuverlässig bin.",
+     "ko": "나는 나를 소개하고 조용하고 믿음직하다고 말해."
+    },
+    {
+     "text": "Zum Glück bekomme ich bald eine Antwort.",
+     "ko": "다행히 곧 답장을 받아."
+    }
+   ],
+   "gloss": {
+    "die": "그 (여성 관사)",
+    "wohnungssuche": "집 구하기",
+    "in": "~에서",
+    "berlin": "베를린",
+    "ist": "~이다",
+    "nicht": "않다, 아니다",
+    "leicht": "쉬운",
+    "viele": "많은",
+    "menschen": "사람들",
+    "bewerben": "지원하다",
+    "sich": "자신을 (재귀)",
+    "auf": "~에",
+    "dieselbe": "같은",
+    "wohnung": "집",
+    "ich": "나",
+    "schreibe": "쓰다",
+    "dem": "그 (남성 3격 관사)",
+    "vermieter": "집주인",
+    "eine": "하나의 (여성)",
+    "kurze": "짧은",
+    "nachricht": "메시지",
+    "stelle": "놓다 (sich vorstellen: 소개하다)",
+    "mich": "나를",
+    "vor": "앞에",
+    "und": "그리고",
+    "sage": "말하다",
+    "dass": "~라고",
+    "ruhig": "조용한",
+    "zuverlässig": "믿음직한",
+    "bin": "~이다 (1인칭)",
+    "zum": "~로 (zu+dem)",
+    "glück": "행운",
+    "bekomme": "받다",
+    "bald": "곧",
+    "antwort": "대답, 답장"
+   }
+  },
+  {
+   "id": "rd_en_a0_01",
+   "lang": "en",
+   "cefr": "A0",
+   "topic": "외주",
+   "title": "A New Freelance Project",
+   "title_ko": "새 프리랜스 프로젝트",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "Hi, I'm a designer from Korea.",
+     "ko": "안녕하세요, 저는 한국에서 온 디자이너예요."
+    },
+    {
+     "text": "I design brand identities and prints.",
+     "ko": "저는 브랜드 아이덴티티와 인쇄물을 디자인해요."
+    },
+    {
+     "text": "Here is my portfolio.",
+     "ko": "여기 제 포트폴리오예요."
+    },
+    {
+     "text": "I can start next Monday.",
+     "ko": "다음 주 월요일에 시작할 수 있어요."
+    },
+    {
+     "text": "Thank you for your time.",
+     "ko": "시간 내 주셔서 감사해요."
+    }
+   ],
+   "gloss": {
+    "hi": "안녕",
+    "i": "나",
+    "i'm": "나는 ~이다",
+    "a": "하나의",
+    "designer": "디자이너",
+    "from": "~에서, ~출신",
+    "korea": "한국",
+    "design": "디자인하다",
+    "brand": "브랜드",
+    "identities": "아이덴티티 (복수)",
+    "and": "그리고",
+    "prints": "인쇄물 (복수)",
+    "here": "여기",
+    "is": "~이다",
+    "my": "나의",
+    "portfolio": "포트폴리오",
+    "can": "~할 수 있다",
+    "start": "시작하다",
+    "next": "다음의",
+    "monday": "월요일",
+    "thank": "감사합니다",
+    "you": "당신, 너",
+    "for": "~에 대해",
+    "your": "당신의",
+    "time": "시간"
+   }
+  },
+  {
+   "id": "rd_en_a1_01",
+   "lang": "en",
+   "cefr": "A1",
+   "topic": "외주",
+   "title": "Sending a Quote",
+   "title_ko": "견적 보내기",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "Thank you for your message.",
+     "ko": "메시지 주셔서 감사합니다."
+    },
+    {
+     "text": "I would love to work on this project.",
+     "ko": "이 프로젝트를 하고 싶습니다."
+    },
+    {
+     "text": "The price is 200 dollars.",
+     "ko": "가격은 200달러입니다."
+    },
+    {
+     "text": "It includes two design revisions.",
+     "ko": "두 번의 디자인 수정이 포함됩니다."
+    },
+    {
+     "text": "Please let me know if you have any questions.",
+     "ko": "질문이 있으면 알려 주세요."
+    }
+   ],
+   "gloss": {
+    "thank": "감사합니다",
+    "you": "당신",
+    "for": "~에 대해",
+    "your": "당신의",
+    "message": "메시지",
+    "i": "나",
+    "would": "~하겠다 (would love: 매우 하고 싶다)",
+    "love": "사랑하다, 좋아하다",
+    "to": "~하기",
+    "work": "일하다",
+    "on": "~에 대해",
+    "this": "이",
+    "project": "프로젝트",
+    "the": "그",
+    "price": "가격",
+    "is": "~이다",
+    "dollars": "달러 (복수)",
+    "it": "그것",
+    "includes": "포함하다",
+    "two": "둘",
+    "design": "디자인",
+    "revisions": "수정 (복수)",
+    "please": "부탁합니다",
+    "let": "~하게 하다",
+    "me": "나를",
+    "know": "알다",
+    "if": "만약 ~라면",
+    "have": "가지다",
+    "any": "어떤",
+    "questions": "질문 (복수)"
+   }
+  },
+  {
+   "id": "rd_en_a1_02",
+   "lang": "en",
+   "cefr": "A1",
+   "topic": "외주",
+   "title": "The Client's Feedback",
+   "title_ko": "고객의 피드백",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "Thank you for sharing the draft.",
+     "ko": "초안을 공유해 주셔서 감사합니다."
+    },
+    {
+     "text": "I like the colors, but the logo is too big.",
+     "ko": "색은 마음에 드는데 로고가 너무 커요."
+    },
+    {
+     "text": "Could you make the text smaller?",
+     "ko": "글자를 더 작게 해 주실 수 있나요?"
+    },
+    {
+     "text": "I will send the new version tomorrow.",
+     "ko": "내일 새 버전을 보내겠습니다."
+    },
+    {
+     "text": "Let me know what you think.",
+     "ko": "어떻게 생각하시는지 알려 주세요."
+    }
+   ],
+   "gloss": {
+    "thank": "감사합니다",
+    "you": "당신",
+    "for": "~에 대해",
+    "sharing": "공유하기",
+    "draft": "초안",
+    "i": "나",
+    "like": "좋아하다",
+    "the": "그",
+    "colors": "색 (복수)",
+    "but": "하지만",
+    "logo": "로고",
+    "is": "~이다",
+    "too": "너무",
+    "big": "큰",
+    "could": "~해 주실 수 있다",
+    "make": "만들다",
+    "text": "글자, 텍스트",
+    "smaller": "더 작은",
+    "will": "~하겠다",
+    "send": "보내다",
+    "new": "새로운",
+    "version": "버전",
+    "tomorrow": "내일",
+    "let": "~하게 하다",
+    "me": "나를",
+    "know": "알다",
+    "what": "무엇",
+    "think": "생각하다"
+   }
+  },
+  {
+   "id": "rd_en_a2_01",
+   "lang": "en",
+   "cefr": "A2",
+   "topic": "미술사",
+   "title": "Visiting a Museum",
+   "title_ko": "미술관 방문",
+   "minutes": 3,
+   "sentences": [
+    {
+     "text": "Last weekend I visited the museum near my home.",
+     "ko": "지난 주말에 집 근처 미술관에 갔어요."
+    },
+    {
+     "text": "The exhibition showed paintings from the 18th century.",
+     "ko": "그 전시는 18세기 회화를 보여 주었어요."
+    },
+    {
+     "text": "I spent two hours in the first room.",
+     "ko": "첫 번째 전시실에서 두 시간을 보냈어요."
+    },
+    {
+     "text": "The guide explained the history behind each work.",
+     "ko": "안내자가 각 작품 뒤의 이야기를 설명했어요."
+    },
+    {
+     "text": "Next time I want to join a guided tour.",
+     "ko": "다음에는 해설 투어에 참여하고 싶어요."
+    }
+   ],
+   "gloss": {
+    "last": "지난",
+    "weekend": "주말",
+    "i": "나",
+    "visited": "방문했다",
+    "the": "그",
+    "museum": "미술관",
+    "near": "~근처",
+    "my": "나의",
+    "home": "집",
+    "exhibition": "전시",
+    "showed": "보여주었다",
+    "paintings": "회화 (복수)",
+    "from": "~부터, ~의",
+    "century": "세기",
+    "spent": "보냈다",
+    "two": "둘",
+    "hours": "시간 (복수)",
+    "in": "~안에",
+    "first": "첫 번째",
+    "room": "전시실, 방",
+    "guide": "안내자",
+    "explained": "설명했다",
+    "history": "역사",
+    "behind": "~뒤의",
+    "each": "각각의",
+    "work": "작품",
+    "next": "다음의",
+    "time": "때, 시간",
+    "want": "원하다",
+    "to": "~하기",
+    "join": "참여하다",
+    "guided": "해설이 있는",
+    "tour": "투어"
+   }
+  },
+  {
+   "id": "rd_fr_a0_01",
+   "lang": "fr",
+   "cefr": "A0",
+   "topic": "자기소개",
+   "title": "Bonjour !",
+   "title_ko": "안녕하세요!",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "Bonjour, je m'appelle Mina.",
+     "ko": "안녕하세요, 제 이름은 미나예요."
+    },
+    {
+     "text": "Je suis coréenne.",
+     "ko": "저는 한국인 여성이에요."
+    },
+    {
+     "text": "J'habite à Paris.",
+     "ko": "저는 파리에 살아요."
+    },
+    {
+     "text": "J'apprends le français.",
+     "ko": "저는 프랑스어를 배워요."
+    },
+    {
+     "text": "Merci beaucoup !",
+     "ko": "정말 감사합니다!"
+    }
+   ],
+   "gloss": {
+    "bonjour": "안녕하세요",
+    "je": "나",
+    "m'appelle": "내 이름은 ~이다 (s'appeler)",
+    "mina": "미나 (이름)",
+    "suis": "~이다 (1인칭)",
+    "coréenne": "한국인 (여성)",
+    "j'habite": "나는 살다 (habiter)",
+    "à": "~에",
+    "paris": "파리",
+    "j'apprends": "나는 배우다 (apprendre)",
+    "le": "그 (남성 관사)",
+    "français": "프랑스어",
+    "merci": "감사합니다",
+    "beaucoup": "많이, 매우"
+   }
+  },
+  {
+   "id": "rd_fr_a0_02",
+   "lang": "fr",
+   "cefr": "A0",
+   "topic": "카페",
+   "title": "Au café",
+   "title_ko": "카페에서",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "Je voudrais un café, s'il vous plaît.",
+     "ko": "커피 한 잔 주세요."
+    },
+    {
+     "text": "Un croissant aussi, merci.",
+     "ko": "크루아상도 하나 주세요, 감사합니다."
+    },
+    {
+     "text": "Ça fait combien ?",
+     "ko": "얼마예요?"
+    },
+    {
+     "text": "Voilà dix euros.",
+     "ko": "여기 10유로입니다."
+    },
+    {
+     "text": "Bonne journée !",
+     "ko": "좋은 하루 보내세요!"
+    }
+   ],
+   "gloss": {
+    "je": "나",
+    "voudrais": "원합니다 (vouloir 조건형)",
+    "un": "하나의 (남성)",
+    "café": "커피, 카페",
+    "s'il": "만약 ~라면 (s'il vous plaît: 부탁합니다)",
+    "vous": "당신 (정중)",
+    "plaît": "마음에 들다 (부탁 표현)",
+    "croissant": "크루아상",
+    "aussi": "또한, 도",
+    "merci": "감사합니다",
+    "ça": "그것",
+    "fait": "~이다 (금액)",
+    "combien": "얼마",
+    "voilà": "여기 있습니다",
+    "dix": "열",
+    "euros": "유로 (복수)",
+    "bonne": "좋은 (여성)",
+    "journée": "하루"
+   }
+  },
+  {
+   "id": "rd_fr_a1_01",
+   "lang": "fr",
+   "cefr": "A1",
+   "topic": "미술사",
+   "title": "Au musée",
+   "title_ko": "미술관에서",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "Le musée est ouvert aujourd'hui.",
+     "ko": "미술관은 오늘 문을 열었어요."
+    },
+    {
+     "text": "Dans la première salle, il y a des tableaux anciens.",
+     "ko": "첫 번째 전시실에는 오래된 그림들이 있어요."
+    },
+    {
+     "text": "La guide explique l'histoire de l'exposition.",
+     "ko": "안내자가 전시의 역사를 설명해요."
+    },
+    {
+     "text": "Je regarde un portrait pendant longtemps.",
+     "ko": "저는 한 초상화를 오래 바라봐요."
+    },
+    {
+     "text": "À la fin, j'achète une carte postale.",
+     "ko": "마지막에 엽서 한 장을 사요."
+    }
+   ],
+   "gloss": {
+    "le": "그 (남성 관사)",
+    "musée": "미술관",
+    "est": "~이다",
+    "ouvert": "열린",
+    "aujourd'hui": "오늘",
+    "dans": "~안에",
+    "la": "그 (여성 관사)",
+    "première": "첫 번째",
+    "salle": "전시실, 방",
+    "il": "그 (il y a: ~이 있다)",
+    "y": "거기에",
+    "a": "있다 (il y a)",
+    "des": "~의 (복수 관사)",
+    "tableaux": "그림 (복수)",
+    "anciens": "오래된",
+    "guide": "안내자",
+    "explique": "설명하다",
+    "l'histoire": "역사 (le histoire의 축약)",
+    "de": "~의",
+    "l'exposition": "전시 (le exposition의 축약)",
+    "je": "나",
+    "regarde": "바라보다",
+    "un": "하나의 (남성)",
+    "portrait": "초상화",
+    "pendant": "~동안",
+    "longtemps": "오래",
+    "à": "~에",
+    "fin": "끝",
+    "j'achète": "나는 사다 (acheter)",
+    "une": "하나의 (여성)",
+    "carte": "카드, 지도",
+    "postale": "우편의 (carte postale: 엽서)"
+   }
+  },
+  {
+   "id": "rd_fr_a2_01",
+   "lang": "fr",
+   "cefr": "A2",
+   "topic": "외주",
+   "title": "Un projet de design",
+   "title_ko": "디자인 프로젝트",
+   "minutes": 3,
+   "sentences": [
+    {
+     "text": "Je travaille avec un client français.",
+     "ko": "저는 프랑스 고객과 일해요."
+    },
+    {
+     "text": "Je prépare une proposition de logo et quelques affiches.",
+     "ko": "로고 제안서와 포스터 몇 장을 준비해요."
+    },
+    {
+     "text": "Le client préfère des couleurs douces.",
+     "ko": "고객은 부드러운 색을 선호해요."
+    },
+    {
+     "text": "Je lui envoie une nouvelle version.",
+     "ko": "저는 그에게 새 버전을 보내요."
+    },
+    {
+     "text": "Il répond : « C'est parfait, merci ! »",
+     "ko": "그가 답해요. \"완벽해요, 감사합니다!\""
+    }
+   ],
+   "gloss": {
+    "je": "나",
+    "travaille": "일하다",
+    "avec": "~와 함께",
+    "un": "하나의 (남성)",
+    "client": "고객",
+    "français": "프랑스의, 프랑스인",
+    "prépare": "준비하다",
+    "une": "하나의 (여성)",
+    "proposition": "제안",
+    "de": "~의",
+    "logo": "로고",
+    "et": "그리고",
+    "quelques": "몇몇의",
+    "affiches": "포스터 (복수)",
+    "le": "그 (남성 관사)",
+    "préfère": "선호하다",
+    "des": "~의 (복수 관사)",
+    "couleurs": "색 (복수)",
+    "douces": "부드러운",
+    "lui": "그에게",
+    "envoie": "보내다",
+    "nouvelle": "새로운 (여성)",
+    "version": "버전",
+    "il": "그",
+    "répond": "대답하다",
+    "c'est": "이것은 ~이다",
+    "parfait": "완벽한",
+    "merci": "감사합니다"
+   }
+  },
+  {
+   "id": "rd_zh_a0_01",
+   "lang": "zh",
+   "cefr": "A0",
+   "topic": "자기소개",
+   "title": "你好！",
+   "title_ko": "안녕하세요!",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "你好，我叫敏静。",
+     "ko": "안녕하세요, 제 이름은 민정이에요.",
+     "roman": "Nǐ hǎo, wǒ jiào Mǐnjìng."
+    },
+    {
+     "text": "我是韩国人。",
+     "ko": "저는 한국 사람이에요.",
+     "roman": "Wǒ shì Hánguórén."
+    },
+    {
+     "text": "我住在首尔。",
+     "ko": "저는 서울에 살아요.",
+     "roman": "Wǒ zhù zài Shǒu'ěr."
+    },
+    {
+     "text": "我学习中文。",
+     "ko": "저는 중국어를 배워요.",
+     "roman": "Wǒ xuéxí Zhōngwén."
+    },
+    {
+     "text": "谢谢！",
+     "ko": "감사합니다!",
+     "roman": "Xièxie!"
+    }
+   ],
+   "gloss": {
+    "你好": "안녕하세요",
+    "我": "나",
+    "叫": "~라고 부르다, 이름이 ~이다",
+    "敏静": "민정 (이름)",
+    "是": "~이다",
+    "韩国": "한국",
+    "人": "사람",
+    "住": "살다",
+    "在": "~에",
+    "首尔": "서울",
+    "学习": "배우다",
+    "中文": "중국어",
+    "谢谢": "감사합니다"
+   }
+  },
+  {
+   "id": "rd_zh_a0_02",
+   "lang": "zh",
+   "cefr": "A0",
+   "topic": "카페",
+   "title": "在咖啡馆",
+   "title_ko": "카페에서",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "请给我一杯咖啡。",
+     "ko": "커피 한 잔 주세요.",
+     "roman": "Qǐng gěi wǒ yì bēi kāfēi."
+    },
+    {
+     "text": "我要一个面包。",
+     "ko": "빵 하나 주세요.",
+     "roman": "Wǒ yào yí ge miànbāo."
+    },
+    {
+     "text": "一共多少钱？",
+     "ko": "모두 얼마예요?",
+     "roman": "Yígòng duōshao qián?"
+    },
+    {
+     "text": "这是两万韩元。",
+     "ko": "2만 원입니다.",
+     "roman": "Zhè shì liǎng wàn Hányuán."
+    },
+    {
+     "text": "谢谢，再见！",
+     "ko": "감사합니다, 안녕히 계세요!",
+     "roman": "Xièxie, zàijiàn!"
+    }
+   ],
+   "gloss": {
+    "请": "청하다, 부탁합니다",
+    "给": "주다",
+    "我": "나",
+    "一杯": "한 잔",
+    "咖啡": "커피",
+    "要": "원하다",
+    "一个": "하나",
+    "面包": "빵",
+    "一共": "모두",
+    "多少": "얼마",
+    "钱": "돈",
+    "这": "이것",
+    "是": "~이다",
+    "两": "둘",
+    "万": "만",
+    "韩元": "원 (화폐)",
+    "谢谢": "감사합니다",
+    "再见": "안녕히 계세요"
+   }
+  },
+  {
+   "id": "rd_zh_a1_01",
+   "lang": "zh",
+   "cefr": "A1",
+   "topic": "미술사",
+   "title": "在博物馆",
+   "title_ko": "미술관에서",
+   "minutes": 2,
+   "sentences": [
+    {
+     "text": "今天博物馆开门。",
+     "ko": "오늘 미술관은 문을 열어요.",
+     "roman": "Jīntiān bówùguǎn kāimén."
+    },
+    {
+     "text": "第一展厅里有古代的绘画。",
+     "ko": "첫 번째 전시실에 고대 그림이 있어요.",
+     "roman": "Dì-yī zhǎntīng lǐ yǒu gǔdài de huìhuà."
+    },
+    {
+     "text": "讲解员介绍展览的历史。",
+     "ko": "해설사가 전시의 역사를 소개해요.",
+     "roman": "Jiǎngjiěyuán jièshào zhǎnlǎn de lìshǐ."
+    },
+    {
+     "text": "我看一幅肖像很久。",
+     "ko": "저는 한 초상화를 오래 봐요.",
+     "roman": "Wǒ kàn yì fú xiàoxiàng hěn jiǔ."
+    },
+    {
+     "text": "最后我买了一张明信片。",
+     "ko": "마지막에 엽서 한 장을 샀어요.",
+     "roman": "Zuìhòu wǒ mǎile yì zhāng míngxìnpiàn."
+    }
+   ],
+   "gloss": {
+    "今天": "오늘",
+    "博物馆": "미술관, 박물관",
+    "开门": "문을 열다",
+    "第一": "첫 번째",
+    "展厅": "전시실",
+    "里": "안",
+    "有": "있다",
+    "古代": "고대",
+    "的": "~의",
+    "绘画": "그림, 회화",
+    "讲解员": "해설사",
+    "介绍": "소개하다",
+    "展览": "전시",
+    "历史": "역사",
+    "我": "나",
+    "看": "보다",
+    "一幅": "한 폭",
+    "肖像": "초상화",
+    "很": "매우",
+    "久": "오래",
+    "最后": "마지막에",
+    "买": "사다",
+    "一张": "한 장",
+    "明信片": "엽서",
+    "了": "(완료 표지)"
+   }
+  },
+  {
+   "id": "rd_zh_a2_01",
+   "lang": "zh",
+   "cefr": "A2",
+   "topic": "외주",
+   "title": "一位客户",
+   "title_ko": "한 고객",
+   "minutes": 3,
+   "sentences": [
+    {
+     "text": "我在和一个中国客户合作。",
+     "ko": "저는 중국 고객과 협업하고 있어요.",
+     "roman": "Wǒ zài hé yí ge Zhōngguó kèhù hézuò."
+    },
+    {
+     "text": "我准备了一个标志设计和几张海报。",
+     "ko": "로고 디자인과 포스터 몇 장을 준비했어요.",
+     "roman": "Wǒ zhǔnbèile yí ge biāozhì shèjì hé jǐ zhāng hǎibào."
+    },
+    {
+     "text": "客户喜欢柔和的颜色。",
+     "ko": "고객은 부드러운 색을 좋아해요.",
+     "roman": "Kèhù xǐhuan róuhé de yánsè."
+    },
+    {
+     "text": "我把新版本发给他。",
+     "ko": "저는 새 버전을 그에게 보내요.",
+     "roman": "Wǒ bǎ xīn bǎnběn fā gěi tā."
+    },
+    {
+     "text": "他说：“很好，谢谢！”",
+     "ko": "그가 말해요. \"아주 좋아요, 감사합니다!\"",
+     "roman": "Tā shuō: “Hěn hǎo, xièxie!”"
+    }
+   ],
+   "gloss": {
+    "我": "나",
+    "在": "~하고 있다",
+    "和": "~와",
+    "一个": "하나",
+    "中国": "중국",
+    "客户": "고객",
+    "合作": "협업하다",
+    "准备": "준비하다",
+    "了": "(완료 표지)",
+    "标志": "로고, 표지",
+    "设计": "디자인",
+    "几张": "몇 장",
+    "海报": "포스터",
+    "喜欢": "좋아하다",
+    "柔和": "부드러운",
+    "颜色": "색",
+    "把": "~을 (목적어 표지)",
+    "新": "새로운",
+    "版本": "버전",
+    "发": "보내다",
+    "给": "~에게",
+    "他": "그",
+    "说": "말하다",
+    "很": "매우",
+    "好": "좋은",
+    "谢谢": "감사합니다"
+   }
+  }
+ ]
+}
