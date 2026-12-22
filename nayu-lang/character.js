@@ -26,17 +26,43 @@ export const ITEM_IMG = {
   golden_nib: 'lua_nib.png'
 };
 
-/** 3D 루아 이미지 경로 — 코스튬을 착용하면 코스튬 이미지, 아니면 무드 이미지 */
-export function luaImageSrc(mood = 'idle', item = 'moon_beret') {
-  const itemFile = ITEM_IMG[item];
-  if (itemFile) return LUA_IMG_BASE + itemFile;
-  return LUA_IMG_BASE + (MOOD_IMG[mood] || MOOD_IMG.idle);
+/* ---------- v2.3 픽셀 아트 스프라이트 (assets/lua_pixel/*.png, 256×256) ---------- */
+export const LUA_PIXEL_BASE = './assets/lua_pixel/';
+export const MOOD_IMG_PIXEL = {
+  idle: 'lua_idle.png',
+  cheer: 'lua_cheer.png',
+  praise: 'lua_praise.png',
+  remind: 'lua_remind.png'
+};
+export const ITEM_IMG_PIXEL = {
+  moon_beret: null,
+  silver_headset: 'lua_headset.png',
+  curator_glasses: 'lua_glasses.png',
+  lilac_scarf: 'lua_scarf.png',
+  golden_nib: 'lua_nib.png'
+};
+
+/** 지금 화면 테마가 픽셀(pixel)인지 — 픽셀 테마에선 픽셀 스프라이트, 나머지는 3D 클레이 이미지 */
+export function isPixelTheme() {
+  try { return typeof document !== 'undefined' && document.documentElement.dataset.theme === 'pixel'; }
+  catch (e) { return false; }
 }
 
-/** 3D 루아 아이콘 <img> — 무드/코스튬에 따라 이미지가 바뀐다 */
+/** 루아 이미지 경로 — pixel 테마면 assets/lua_pixel, 그 외엔 3D assets/lua */
+export function luaImageSrc(mood = 'idle', item = 'moon_beret', pixel = isPixelTheme()) {
+  const base = pixel ? LUA_PIXEL_BASE : LUA_IMG_BASE;
+  const items = pixel ? ITEM_IMG_PIXEL : ITEM_IMG;
+  const moods = pixel ? MOOD_IMG_PIXEL : MOOD_IMG;
+  const itemFile = items[item];
+  if (itemFile) return base + itemFile;
+  return base + (moods[mood] || moods.idle);
+}
+
+/** 루아 아이콘 <img> — 무드/코스튬/테마에 따라 이미지가 바뀐다 */
 export function characterImg({ mood = 'idle', item = 'moon_beret', size = 80, cls = '' } = {}) {
-  const src = luaImageSrc(mood, item);
-  return `<img class="lua-img mood-${escAttr(mood)} ${escAttr(cls)}" src="${src}" width="${size}" height="${size}" data-mood="${escAttr(mood)}" data-item="${escAttr(item)}" alt="LUA 캐릭터 (${escAttr(MOOD_LABEL[mood] || mood)})" draggable="false" decoding="async">`;
+  const pixel = isPixelTheme();
+  const src = luaImageSrc(mood, item, pixel);
+  return `<img class="lua-img mood-${escAttr(mood)} ${pixel ? 'is-pixel' : 'is-clay'} ${escAttr(cls)}" src="${src}" width="${size}" height="${size}" data-mood="${escAttr(mood)}" data-item="${escAttr(item)}" data-pixel="${pixel ? '1' : '0'}" alt="LUA 캐릭터 (${escAttr(MOOD_LABEL[mood] || mood)})" draggable="false" decoding="async">`;
 }
 
 function escAttr(s) {

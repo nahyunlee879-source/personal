@@ -12,6 +12,7 @@ const POS_KO = { noun: '명사', verb: '동사', adj: '형용사·부사', phras
 function posKo(p) { return POS_KO[p] || p || '기타'; }
 
 const THEMES = [
+  ['pixel', '픽셀 RPG (기본)', '코지 다크 픽셀 RPG · 도트 보더 · 픽셀 루아', ['#1a162b', '#c8b4ff', '#8ce9c0']],
   ['glass', '다크 글래스', '딥 퍼플 그라데이션 · 반투명 유리', ['#12101c', '#d7b6ff', '#241f33']],
   ['pastel', '파스텔 카드', '라일락·로즈 파스텔 · 둥근 카드', ['#fbf7f6', '#a9779f', '#ffffff']],
   ['editorial', '미니멀 에디토리얼', '종이 질감 · 세리프 제목 · 각진 카드', ['#f6f2ea', '#1f3d5c', '#fffdf9']]
@@ -270,10 +271,11 @@ export function render(ctx) {
     <section class="card info-card">
       <h2 class="card-title small-title">앱 정보 · 설치</h2>
       <ul class="info-list">
-        <li><b>NAYU Lang v2.2.0</b> · 로컬 독립 PWA · 서버·계정·비용 없음</li>
+        <li><b>NAYU Lang v2.3.0</b> · Cozy Pixel RPG Edition · 로컬 독립 PWA · 서버·계정·비용 없음</li>
         <li>4개 언어(독일어 ${state.vocab.filter((c) => (c.lang || 'de') === 'de').length} · 영어 ${state.vocab.filter((c) => (c.lang || 'de') === 'en').length} · 프랑스어 ${state.vocab.filter((c) => (c.lang || 'de') === 'fr').length} · 중국어 ${state.vocab.filter((c) => (c.lang || 'de') === 'zh').length} = ${state.vocab.length}장) + 문장 ${state.sentences.length} · 시나리오 ${state.scenarios.length}개(${state.scenarios.reduce((n, s) => n + s.turns.length, 0)}턴) · 문법 드릴 ${seed && seed.grammar && seed.grammar.drills ? Object.values(seed.grammar.drills).reduce((n, a) => n + a.length, 0) : 48}문제 · 쉐도잉 40문장 · 병렬 리더 ${((state.reader && state.reader.stories) || []).length}편</li>
         <li>v2.1: 3D 아이콘 루아(무드 4 · 코스튬 4 이미지) + A0→A0+→A1→A2 순차 로드맵 · A0 입문 카드·문장·시나리오·첫걸음 드릴 추가</li>
         <li>v2.2: 5분 스와이프 미니게임(Drops식) · 문맥 빈칸(Cloze) · 받아쓰기(Dictation) · 병렬 읽기 리더 · 학습 잔디/복습 예측/약점 Top 5 · 주간 플래너+마일스톤 · der/die/das 색 상통일</li>
+        <li>v2.3: 픽셀 RPG 기본 테마(pixel) + 4테마 전환 · 픽셀 폰트 Galmuri11·Press Start 2P · 픽셀 아트 루아 스프라이트 8종(assets/lua_pixel) · 도트 보더/하드 오프셋 섀도/블록 게이지/레트로 탭바</li>
         <li>저장: IndexedDB + localStorage 미러 + JSON 파일 백업 (v1/v2 데이터 자동 마이그레이션)</li>
         <li>오프라인: 서비스 워커가 앱 셸·시드 데이터를 캐시</li>
         <li>iPhone 설치: Safari 공유 → <b>홈 화면에 추가</b> (HTTPS 필요)</li>

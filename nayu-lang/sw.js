@@ -1,14 +1,14 @@
 /* ============================================================
- * sw.js — NAYU Lang v2.2.0 서비스 워커 (오프라인 앱 셸 + 시드·리더 캐시 + 3D 루아 에셋)
+ * sw.js — NAYU Lang v2.3.0 서비스 워커 (오프라인 앱 셸 + 시드·리더 캐시 + 3D·픽셀 루아·픽셀 폰트 에셋)
  * ------------------------------------------------------------
  * 전략
- *  - 앱 셸(HTML/CSS/JS/아이콘/manifest/seed/3D 루아 png): precache + stale-while-revalidate
+ *  - 앱 셸(HTML/CSS/JS/아이콘/manifest/seed/3D·픽셀 루아 png/픽셀 폰트): precache + stale-while-revalidate
  *  - 동일 출처 정적 자산: cache-first (없으면 network → cache)
  *  - 페이지 내비게이션: network-first → 실패 시 캐시된 index.html
  *  - 외부 도메인(공식 콘텐츠 링크·오디오): 가로채지 않음
  * 버전 문자열을 올리면 activate에서 옛 캐시를 지운다.
  * ============================================================ */
-const VERSION = 'v2.2.0';
+const VERSION = 'v2.3.0';
 const CACHE = 'nayu-lang-' + VERSION;
 const SHELL = [
   './',
@@ -53,6 +53,17 @@ const SHELL = [
   './assets/lua/lua_glasses.png',
   './assets/lua/lua_scarf.png',
   './assets/lua/lua_nib.png',
+  './assets/lua_pixel/lua_idle.png',
+  './assets/lua_pixel/lua_cheer.png',
+  './assets/lua_pixel/lua_praise.png',
+  './assets/lua_pixel/lua_remind.png',
+  './assets/lua_pixel/lua_headset.png',
+  './assets/lua_pixel/lua_glasses.png',
+  './assets/lua_pixel/lua_scarf.png',
+  './assets/lua_pixel/lua_nib.png',
+  './assets/fonts/Galmuri11.woff2',
+  './assets/fonts/Galmuri11-Bold.woff2',
+  './assets/fonts/PressStart2P.woff2',
   './audio/ep1.mp3',
   './audio/ep2.mp3',
   './audio/ep3.mp3',

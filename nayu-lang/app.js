@@ -13,9 +13,9 @@ import * as playView from './views/play.js';
 import * as meView from './views/me.js';
 
 const VIEWS = { today: todayView, review: reviewView, learn: learnView, library: libraryView, speak: speakView, play: playView, me: meView };
-const THEMES = ['glass', 'pastel', 'editorial'];
-const THEME_LABEL = { pastel: '파스텔 카드', editorial: '미니멀 에디토리얼', glass: '다크 글래스' };
-const THEME_COLOR = { pastel: '#fbf7f6', editorial: '#f6f2ea', glass: '#12101c' };
+const THEMES = ['pixel', 'glass', 'pastel', 'editorial'];
+const THEME_LABEL = { pixel: '픽셀 RPG', glass: '다크 글래스', pastel: '파스텔 카드', editorial: '미니멀 에디토리얼' };
+const THEME_COLOR = { pixel: '#1a162b', glass: '#12101c', pastel: '#fbf7f6', editorial: '#f6f2ea' };
 const TABS = [
   ['today', '오늘', '#/today'],
   ['learn', '배우기', '#/learn'],
@@ -49,10 +49,10 @@ function navigate(hash) {
 function refresh() { renderRoute(); }
 
 function applyTheme(st) {
-  const theme = (st && st.profile && st.profile.settings && st.profile.settings.theme) || 'glass';
+  const theme = (st && st.profile && st.profile.settings && st.profile.settings.theme) || 'pixel';
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', THEME_COLOR[theme] || THEME_COLOR.glass);
+  if (meta) meta.setAttribute('content', THEME_COLOR[theme] || THEME_COLOR.pixel);
 }
 
 function renderRoute() {
@@ -118,7 +118,7 @@ function buildShell() {
   document.getElementById('themeBtn').innerHTML = icon('theme');
   document.getElementById('brandBtn').addEventListener('click', () => navigate('#/today'));
   document.getElementById('themeBtn').addEventListener('click', () => {
-    const cur = state.profile.settings.theme || 'glass';
+    const cur = state.profile.settings.theme || 'pixel';
     const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
     commit((st) => { st.profile.settings.theme = next; });
     toast('테마: ' + THEME_LABEL[next]);

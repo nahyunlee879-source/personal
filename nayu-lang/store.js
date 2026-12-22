@@ -1,8 +1,9 @@
 /* ============================================================
  * store.js — 상태 저장소 (IndexedDB 주 저장소 + localStorage 미러 + JSON 백업)
  * ------------------------------------------------------------
- * NAYU Lang v2.2: 4언어(독일어·영어·프랑스어·중국어) 분리 통계 · 게이미피케이션
- *  + v2.2 벤치마크 확장(Drops 스와이프 · 문맥 빈칸 Cloze · 받아쓰기 · 병렬 읽기 리더 · 주간 플래너).
+ * NAYU Lang v2.3: Cozy Pixel RPG Edition — v2.2 4언어(독일어·영어·프랑스어·중국어) 분리 통계 · 게이미피케이션
+ *  + v2.2 벤치마크 확장(Drops 스와이프 · 문맥 빈칸 Cloze · 받아쓰기 · 병렬 읽기 리더 · 주간 플래너)
+ *  + v2.3 픽셀 RPG 기본 테마(pixel) · 픽셀 아트 루아 스프라이트 8종(기능·데이터 100% 보존).
  *  - 주 저장소: IndexedDB  DB 'nayu_lang_v2' / store 'kv' / key 'state' (v1과 동일 — 자동 마이그레이션)
  *  - 백업 미러: localStorage 'nayu.lang.v2.state' (v1과 동일 키 유지)
  *  - 파일 백업: JSON Export/Import (backup 엔티티)
@@ -16,8 +17,8 @@ import {
 import { toast } from './ui.js';
 
 export const APP_ID = 'nayu-lang';
-export const APP_VERSION = '2.2.0';
-export const STATE_VERSION = 5;
+export const APP_VERSION = '2.3.0';
+export const STATE_VERSION = 6;
 export const LS_KEY = 'nayu.lang.v2.state';
 export const LANG_CODES = ['de', 'en', 'fr', 'zh'];
 const DB_NAME = 'nayu_lang_v2';
@@ -92,7 +93,7 @@ function freshProfile() {
     dailyMin: 10,
     streak: 0,
     lastStudyDay: null,
-    settings: { theme: 'glass', newPerDay: 5, maxReview: 15, voiceRate: 0.9, llmNote: '' }
+    settings: { theme: 'pixel', newPerDay: 5, maxReview: 15, voiceRate: 0.9, llmNote: '' }
   };
 }
 
@@ -183,8 +184,14 @@ function migrate(st) {
   if (!st || typeof st !== 'object') return null;
   if (!st.profile) st.profile = freshProfile();
   if (!st.profile.settings) st.profile.settings = freshProfile().settings;
-  const defaults = { theme: 'glass', newPerDay: 5, maxReview: 15, voiceRate: 0.9, llmNote: '' };
+  const defaults = { theme: 'pixel', newPerDay: 5, maxReview: 15, voiceRate: 0.9, llmNote: '' };
   st.profile.settings = { ...defaults, ...st.profile.settings };
+  // v2.3: 새 기본 테마 = 픽셀 RPG. 기존 기본값(glass)을 그대로 쓰던 기록은 1회만 픽셀로 안착하고,
+  // 이후 사용자가 직접 고른 테마(픽셀 포함)는 themeV23 플래그로 보존한다.
+  if (!st.profile.settings.themeV23) {
+    if (!st.profile.settings.theme || st.profile.settings.theme === 'glass') st.profile.settings.theme = 'pixel';
+    st.profile.settings.themeV23 = true;
+  }
   if (!Array.isArray(st.goal)) st.profile.goal = st.profile.goal ? [st.profile.goal] : ['general'];
   if (!LANG_CODES.includes(st.profile.lang)) st.profile.lang = 'de';
   const prevVer = Number(st.version) || 2;
