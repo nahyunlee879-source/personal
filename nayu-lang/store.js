@@ -17,8 +17,8 @@ import {
 import { toast } from './ui.js';
 
 export const APP_ID = 'nayu-lang';
-export const APP_VERSION = '2.3.0';
-export const STATE_VERSION = 6;
+export const APP_VERSION = '2.4.0';
+export const STATE_VERSION = 7;
 export const LS_KEY = 'nayu.lang.v2.state';
 export const LANG_CODES = ['de', 'en', 'fr', 'zh'];
 const DB_NAME = 'nayu_lang_v2';
@@ -93,7 +93,7 @@ function freshProfile() {
     dailyMin: 10,
     streak: 0,
     lastStudyDay: null,
-    settings: { theme: 'pixel', newPerDay: 5, maxReview: 15, voiceRate: 0.9, llmNote: '' }
+    settings: { theme: 'butter', newPerDay: 5, maxReview: 15, voiceRate: 0.9, llmNote: '', themeV23: true, themeV24: true }
   };
 }
 
@@ -184,13 +184,19 @@ function migrate(st) {
   if (!st || typeof st !== 'object') return null;
   if (!st.profile) st.profile = freshProfile();
   if (!st.profile.settings) st.profile.settings = freshProfile().settings;
-  const defaults = { theme: 'pixel', newPerDay: 5, maxReview: 15, voiceRate: 0.9, llmNote: '' };
+  const defaults = { theme: 'butter', newPerDay: 5, maxReview: 15, voiceRate: 0.9, llmNote: '' };
   st.profile.settings = { ...defaults, ...st.profile.settings };
   // v2.3: 새 기본 테마 = 픽셀 RPG. 기존 기본값(glass)을 그대로 쓰던 기록은 1회만 픽셀로 안착하고,
   // 이후 사용자가 직접 고른 테마(픽셀 포함)는 themeV23 플래그로 보존한다.
   if (!st.profile.settings.themeV23) {
     if (!st.profile.settings.theme || st.profile.settings.theme === 'glass') st.profile.settings.theme = 'pixel';
     st.profile.settings.themeV23 = true;
+  }
+  // v2.4: 새 기본 테마 = 버터크림(butter). 이전 기본값 pixel을 그대로 쓰던 기록은 1회만 butter로 안착하고,
+  // 직접 고른 glass/pastel/editorial은 themeV24 플래그로 보존한다.
+  if (!st.profile.settings.themeV24) {
+    if (!st.profile.settings.theme || st.profile.settings.theme === 'pixel') st.profile.settings.theme = 'butter';
+    st.profile.settings.themeV24 = true;
   }
   if (!Array.isArray(st.goal)) st.profile.goal = st.profile.goal ? [st.profile.goal] : ['general'];
   if (!LANG_CODES.includes(st.profile.lang)) st.profile.lang = 'de';

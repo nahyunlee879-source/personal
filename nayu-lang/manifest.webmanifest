@@ -1,9 +1,9 @@
 {
   "id": "./index.html",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "name": "NAYU Lang — 우리만의 언어앱",
   "short_name": "NAYU Lang",
-  "description": "독일어·영어·프랑스어·중국어 공식 무료 콘텐츠를 A0 입문부터 10분씩, 픽셀 아트 루아와 함께. 5분 스와이프·문맥 빈칸·받아쓰기·병렬 읽기 리더·학습 잔디·주간 플래너까지 — 틀린 것만 다시 만나는 한국어 우선 개인 언어 학습 PWA (v2.3 Cozy Pixel RPG Edition).",
+  "description": "독일어·영어·프랑스어·중국어 공식 무료 콘텐츠를 A0 입문부터 10분씩, 3D 클레이 루아와 함께. 5분 스와이프·문맥 빈칸·받아쓰기·병렬 읽기 리더·학습 잔디·주간 플래너까지 — 틀린 것만 다시 만나는 한국어 우선 개인 언어 학습 PWA (v2.4 Buttercream · Espresso Edition).",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html#/today",
@@ -11,8 +11,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
-  "background_color": "#1a162b",
-  "theme_color": "#1a162b",
+  "background_color": "#fdf8f0",
+  "theme_color": "#fdf8f0",
   "categories": ["education", "productivity"],
   "icons": [
     {

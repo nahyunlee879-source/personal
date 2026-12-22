@@ -13,9 +13,10 @@ import * as playView from './views/play.js';
 import * as meView from './views/me.js';
 
 const VIEWS = { today: todayView, review: reviewView, learn: learnView, library: libraryView, speak: speakView, play: playView, me: meView };
-const THEMES = ['pixel', 'glass', 'pastel', 'editorial'];
-const THEME_LABEL = { pixel: '픽셀 RPG', glass: '다크 글래스', pastel: '파스텔 카드', editorial: '미니멀 에디토리얼' };
-const THEME_COLOR = { pixel: '#1a162b', glass: '#12101c', pastel: '#fbf7f6', editorial: '#f6f2ea' };
+const THEMES = ['butter', 'pixel', 'glass', 'pastel', 'editorial'];
+const THEME_LABEL = { butter: '버터크림', pixel: '픽셀 RPG', glass: '다크 글래스', pastel: '파스텔 카드', editorial: '미니멀 에디토리얼' };
+const THEME_COLOR = { butter: '#fdf8f0', pixel: '#1a162b', glass: '#12101c', pastel: '#fbf7f6', editorial: '#f6f2ea' };
+const DEFAULT_THEME = 'butter';
 const TABS = [
   ['today', '오늘', '#/today'],
   ['learn', '배우기', '#/learn'],
@@ -49,10 +50,10 @@ function navigate(hash) {
 function refresh() { renderRoute(); }
 
 function applyTheme(st) {
-  const theme = (st && st.profile && st.profile.settings && st.profile.settings.theme) || 'pixel';
+  const theme = (st && st.profile && st.profile.settings && st.profile.settings.theme) || DEFAULT_THEME;
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', THEME_COLOR[theme] || THEME_COLOR.pixel);
+  if (meta) meta.setAttribute('content', THEME_COLOR[theme] || THEME_COLOR[DEFAULT_THEME]);
 }
 
 function renderRoute() {
@@ -113,12 +114,12 @@ function buildShell() {
   document.getElementById('tabbar').innerHTML = TABS.map(([id, label, hash]) => `
     <a class="tab" href="${hash}" data-tabname="${id}">
       <span class="tab-icon">${icon(id)}</span><span class="tab-label">${label}</span>
-    </a>`).join('');
+    </a>`).join('') + `<span class="dock-lua" aria-hidden="true"><img src="./assets/lua_butter/lua_idle.png" alt="" width="34" height="34" draggable="false"></span>`;
 
   document.getElementById('themeBtn').innerHTML = icon('theme');
   document.getElementById('brandBtn').addEventListener('click', () => navigate('#/today'));
   document.getElementById('themeBtn').addEventListener('click', () => {
-    const cur = state.profile.settings.theme || 'pixel';
+    const cur = state.profile.settings.theme || DEFAULT_THEME;
     const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
     commit((st) => { st.profile.settings.theme = next; });
     toast('테마: ' + THEME_LABEL[next]);

@@ -42,10 +42,31 @@ export const ITEM_IMG_PIXEL = {
   golden_nib: 'lua_nib.png'
 };
 
+/* ---------- v2.4 버터크림용 3D 루아 컷아웃 (assets/lua_butter/*.png, 320×320 투명 PNG) ----------
+ * 기존 3D 클레이 아이콘(assets/lua/*.png)에서 배경만 투명하게 파생한 컷아웃.
+ * butter 테마에서만 사용하고, 나머지 테마는 원본 assets/lua 또는 lua_pixel 그대로. */
+export const LUA_BUTTER_BASE = './assets/lua_butter/';
+
 /** 지금 화면 테마가 픽셀(pixel)인지 — 픽셀 테마에선 픽셀 스프라이트, 나머지는 3D 클레이 이미지 */
 export function isPixelTheme() {
   try { return typeof document !== 'undefined' && document.documentElement.dataset.theme === 'pixel'; }
   catch (e) { return false; }
+}
+
+/** v2.4: 지금 화면 테마가 버터크림(butter)인지 — butter에선 투명 컷아웃 3D 루아 */
+export function isButterTheme() {
+  try { return typeof document !== 'undefined' && document.documentElement.dataset.theme === 'butter'; }
+  catch (e) { return false; }
+}
+
+/** 테마별 루아 이미지 경로: pixel → lua_pixel · butter → lua_butter · 그 외 → lua(3D 클레이) */
+export function luaImageSrcForTheme(mood = 'idle', item = 'moon_beret') {
+  if (isPixelTheme()) return luaImageSrc(mood, item, true);
+  if (isButterTheme()) {
+    const itemFile = ITEM_IMG[item];
+    return LUA_BUTTER_BASE + (itemFile || MOOD_IMG[mood] || MOOD_IMG.idle);
+  }
+  return luaImageSrc(mood, item, false);
 }
 
 /** 루아 이미지 경로 — pixel 테마면 assets/lua_pixel, 그 외엔 3D assets/lua */
@@ -61,8 +82,10 @@ export function luaImageSrc(mood = 'idle', item = 'moon_beret', pixel = isPixelT
 /** 루아 아이콘 <img> — 무드/코스튬/테마에 따라 이미지가 바뀐다 */
 export function characterImg({ mood = 'idle', item = 'moon_beret', size = 80, cls = '' } = {}) {
   const pixel = isPixelTheme();
-  const src = luaImageSrc(mood, item, pixel);
-  return `<img class="lua-img mood-${escAttr(mood)} ${pixel ? 'is-pixel' : 'is-clay'} ${escAttr(cls)}" src="${src}" width="${size}" height="${size}" data-mood="${escAttr(mood)}" data-item="${escAttr(item)}" data-pixel="${pixel ? '1' : '0'}" alt="LUA 캐릭터 (${escAttr(MOOD_LABEL[mood] || mood)})" draggable="false" decoding="async">`;
+  const butter = !pixel && isButterTheme();
+  const src = luaImageSrcForTheme(mood, item);
+  const kind = pixel ? 'is-pixel' : butter ? 'is-clay is-butter-cut' : 'is-clay';
+  return `<img class="lua-img mood-${escAttr(mood)} ${kind} ${escAttr(cls)}" src="${src}" width="${size}" height="${size}" data-mood="${escAttr(mood)}" data-item="${escAttr(item)}" data-pixel="${pixel ? '1' : '0'}" data-butter="${butter ? '1' : '0'}" alt="LUA 캐릭터 (${escAttr(MOOD_LABEL[mood] || mood)})" draggable="false" decoding="async">`;
 }
 
 function escAttr(s) {

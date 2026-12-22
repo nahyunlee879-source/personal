@@ -207,6 +207,9 @@ export function render(ctx) {
   if (!card) { D = null; return render(ctx); }
   const tts = ttsLang(card.lang || 'de');
   const wordText = card.article ? `${card.article} ${card.headword}` : card.headword;
+  // v2.4: Entschuldigung 같은 긴 독일어 단어가 Entschuldigu / ng 로 쪼개지지 않게 길이별 폰트 클래스를 붙인다
+  const hwLen = String(card.headword || '').replace(/\s+/g, ' ').length;
+  const lenCls = hwLen >= 16 ? 'is-xlong' : hwLen >= 12 ? 'is-long' : '';
   const pctDone = Math.round((D.idx / D.deck.length) * 100);
   root.innerHTML = `
     <section class="card drops-game" id="dropsGame">
@@ -222,7 +225,7 @@ export function render(ctx) {
         <div class="drops-hint left">← 몰라요</div>
         <div class="drops-hint right">알아요 →</div>
         <div class="drops-card ${articleClass(card.article)}" id="dropsCard" data-card-id="${esc(card.id)}" data-article="${esc(card.article || '')}">
-          <div class="drops-word">
+          <div class="drops-word ${lenCls}" data-len="${hwLen}">
             ${card.article ? `<span class="article-badge ${articleClass(card.article)}">${esc(card.article)}</span>` : ''}
             <span class="drops-head">${esc(card.headword)}</span>
             <button class="icon-btn speak-btn" data-speak="${esc(wordText)}" data-lang="${esc(tts)}" aria-label="발음 듣기">${icon('speaker')}</button>

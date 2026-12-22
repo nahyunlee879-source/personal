@@ -5,6 +5,7 @@
  * - 레벨별 카드 진행률 · 오늘의 시나리오 레벨 매칭 · 로드맵 바 HTML.
  * ============================================================ */
 import { commit } from './store.js';
+import { isButterTheme, concentricRingSvg, RING_COLORS } from './butter.js';
 
 export const ROADMAP = [
   { id: 'A0', label: 'A0 입문', name: '입문', desc: '발음·인사·숫자' },
@@ -112,6 +113,9 @@ export function roadmapHtml(state, lang) {
     : curPct >= NEXT_STAGE_PCT
       ? (next ? `지금 ${curPct}% — 다음 단계 ${next.id} ${next.name} 준비 완료!` : `지금 ${curPct}% — 로드맵 마지막 단계까지 쌓았어요.`)
       : `카드 ${NEXT_STAGE_PCT}% 학습하면 다음 단계를 제안할게 · 지금 ${curPct}% (${remainPct}%p 남음)`;
+  // v2.4 butter 테마: 동심원 진행률 링(A0·A0+·A1·A2) + 범례. 다른 테마는 기존 숫자 그대로.
+  const butter = isButterTheme();
+  const cefrRings = stages.map((s, i) => ({ label: s.id, pct: s.pct, color: RING_COLORS.cefr[i % RING_COLORS.cefr.length] }));
 
   return `
     <section class="card roadmap-card" id="roadmapCard" data-cur-level="${cur}">
@@ -120,7 +124,7 @@ export function roadmapHtml(state, lang) {
           <h2 class="card-title">학습 로드맵 <span class="mini-chip domain" id="levelChip">${short} · ${esc(cur)}</span></h2>
           <p class="small muted">A0 입문 → A0+ 기초 → A1 생활 → A2 실전. 단계를 눌러 언제든 바꿀 수 있어요.</p>
         </div>
-        <span class="roadmap-pct-big">${curPct}<small>%</small></span>
+        ${butter ? `<div class="butter-ring" id="cefrRing">${concentricRingSvg(cefrRings, { centerTop: `${curPct}%`, centerBottom: `${curStage ? curStage.studied : 0}/${curStage ? curStage.cards : 0}`, size: 104, ariaLabel: 'CEFR 단계별 동심원 진행률' })}</div>` : `<span class="roadmap-pct-big">${curPct}<small>%</small></span>`}
       </div>
       <div class="roadmap-track" role="tablist" aria-label="CEFR 단계 로드맵">
         ${stages.map((s, i) => {
@@ -135,13 +139,16 @@ export function roadmapHtml(state, lang) {
           </button>`;
         }).join('')}
       </div>
+      ${butter ? `<div class="ring-legend" id="cefrRingLegend" aria-label="CEFR 단계별 진행률 범례">
+        ${stages.map((s, i) => `<span class="rl-item"><i style="background:${RING_COLORS.cefr[i % RING_COLORS.cefr.length]}"></i><b>${esc(s.id)}</b> ${s.pct}%</span>`).join('')}
+      </div>` : ''}
       <div class="roadmap-detail">
         <span>지금 <b>${esc(curName)}</b> · 카드 <b>${curStage ? curStage.studied : 0}/${curStage ? curStage.cards : 0}</b>장 학습${curStage && curStage.scenTotal ? ` · 말하기 ${curStage.scenDone}/${curStage.scenTotal}` : ''}</span>
         ${next ? `<span class="muted">다음 단계 ${esc(next.id)} ${esc(next.name)}</span>` : '<span class="muted">현재 로드맵 마지막 단계</span>'}
       </div>
       ${readyNext ? `
       <div class="roadmap-advice" id="roadmapAdvice">
-        <img class="roadmap-advice-lua" src="./assets/lua/lua_praise.png" width="44" height="44" alt="LUA 칭찬" loading="lazy">
+        <img class="roadmap-advice-lua" src="${butter ? './assets/lua_butter/lua_praise.png' : './assets/lua/lua_praise.png'}" width="44" height="44" alt="LUA 칭찬" loading="lazy">
         <div class="roadmap-advice-main">
           <b>LUA: ${esc(curName)} ${curPct}%나 했어!</b>
           <span>이제 다음 단계 <b>${esc(next.id)} ${esc(next.name)}</b>로 넘어가 볼까? 준비되면 눌러.</span>
