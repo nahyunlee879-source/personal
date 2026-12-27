@@ -1,5 +1,10 @@
 /* ============================================================
- * app.js — NAYU Lang PWA 엔트리 (라우터 · 셸 · 테마 · SW 등록)
+ * app.js — NAYU Lang v3.0 엔트리 (라우터 · 셸 · 테마 · SW 등록)
+ * ------------------------------------------------------------
+ *  v3.0 DeutschAtelier Edition:
+ *   - 3단 대시보드(좌 레일 · 중앙 학습 · 우 To-Do) + 모바일 하단 독
+ *   - 닫힌 학습 루프 세션(#/session?mode=10|3) · 경로 지도(#/roadmap) ·
+ *     오답 보충(#/weak) · 어순 빌더(#/order) 라우트 추가
  * ============================================================ */
 import { initStore, getState, getSeed, commit, subscribe } from './store.js';
 import { todayKey } from './fsrs.js';
@@ -11,8 +16,16 @@ import * as libraryView from './views/library.js';
 import * as speakView from './views/speak.js';
 import * as playView from './views/play.js';
 import * as meView from './views/me.js';
+import * as sessionView from './views/session.js';
+import * as roadmapView from './views/roadmap.js';
+import * as weakView from './views/weak.js';
+import * as orderView from './views/order.js';
+import { mountShell, bindShell, railActiveName, tickTimerClocks } from './shell.js';
 
-const VIEWS = { today: todayView, review: reviewView, learn: learnView, library: libraryView, speak: speakView, play: playView, me: meView };
+const VIEWS = {
+  today: todayView, review: reviewView, learn: learnView, library: libraryView, speak: speakView, play: playView, me: meView,
+  session: sessionView, roadmap: roadmapView, weak: weakView, order: orderView
+};
 const THEMES = ['coquette', 'butter', 'pixel', 'glass', 'pastel', 'editorial'];
 const THEME_LABEL = { coquette: '코게트 파스텔', butter: '버터크림', pixel: '픽셀 RPG', glass: '다크 글래스', pastel: '파스텔 카드', editorial: '미니멀 에디토리얼' };
 const THEME_COLOR = { coquette: '#fdf8f5', butter: '#fdf8f0', pixel: '#1a162b', glass: '#12101c', pastel: '#fbf7f6', editorial: '#f6f2ea' };
@@ -86,9 +99,12 @@ function renderRoute() {
   if (node) main.appendChild(node);
   main.scrollTop = 0;
   window.scrollTo(0, 0);
-  updateTabbar(route.name === 'play' ? 'learn' : route.name);
+  const activeName = railActiveName(route.name);
+  updateTabbar(activeName);
+  mountShell(getState(), activeName);
   updateTopbarDate();
   document.body.dataset.view = route.name;
+  tickTimerClocks();
 }
 
 function updateTabbar(activeName) {
@@ -143,6 +159,10 @@ function buildShell() {
     deferredInstall = e;
     installBtn.hidden = false;
   });
+  // v3.0: 레일 · To-Do 사이드바 클릭 위임 + 1초 타이머 시계
+  bindShell({ navigate, refresh });
+  window.__nayuGetState = getState;
+  setInterval(tickTimerClocks, 1000);
 }
 
 async function registerSW() {

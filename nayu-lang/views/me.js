@@ -281,13 +281,14 @@ export function render(ctx) {
     <section class="card info-card">
       <h2 class="card-title small-title">앱 정보 · 설치</h2>
       <ul class="info-list">
-        <li><b>NAYU Lang v2.5.0</b> · Coquette Pink Diary Edition · 로컬 독립 PWA · 서버·계정·비용 없음</li>
+        <li><b>NAYU Lang v3.0.0</b> · DeutschAtelier Edition · 로컬 독립 PWA · 서버·계정·비용 없음</li>
         <li>4개 언어(독일어 ${state.vocab.filter((c) => (c.lang || 'de') === 'de').length} · 영어 ${state.vocab.filter((c) => (c.lang || 'de') === 'en').length} · 프랑스어 ${state.vocab.filter((c) => (c.lang || 'de') === 'fr').length} · 중국어 ${state.vocab.filter((c) => (c.lang || 'de') === 'zh').length} = ${state.vocab.length}장) + 문장 ${state.sentences.length} · 시나리오 ${state.scenarios.length}개(${state.scenarios.reduce((n, s) => n + s.turns.length, 0)}턴) · 문법 드릴 ${seed && seed.grammar && seed.grammar.drills ? Object.values(seed.grammar.drills).reduce((n, a) => n + a.length, 0) : 48}문제 · 쉐도잉 40문장 · 병렬 리더 ${((state.reader && state.reader.stories) || []).length}편</li>
         <li>v2.1: 3D 아이콘 루아(무드 4 · 코스튬 4 이미지) + A0→A0+→A1→A2 순차 로드맵 · A0 입문 카드·문장·시나리오·첫걸음 드릴 추가</li>
         <li>v2.2: 5분 스와이프 미니게임(Drops식) · 문맥 빈칸(Cloze) · 받아쓰기(Dictation) · 병렬 읽기 리더 · 학습 잔디/복습 예측/약점 Top 5 · 주간 플래너+마일스톤 · der/die/das 색 상통일</li>
         <li>v2.3: 픽셀 RPG 테마(pixel) + 4테마 전환 · 픽셀 폰트 Galmuri11·Press Start 2P · 픽셀 아트 루아 스프라이트 8종(assets/lua_pixel) · 도트 보더/하드 오프셋 섀도/블록 게이지/레트로 탭바</li>
         <li>v2.4: 기본 테마를 <b>버터크림(butter)</b>으로 — 버터크림·은은한 폴카도트·다크 에스프레소 알약·세리프 헤딩(Cormorant Garamond)·동심원 진행률 링(CEFR 4단계·4언어)·파스텔 구름 위 3D 루아·플로팅 다크 필 하단 독(5탭+미니 루아) · 테마 5종 전환 · Drops 긴 독일어 단어(Entschuldigung) 줄바꿈 수정</li>
         <li>v2.5: 기본 테마를 <b>코게트 파스텔(coquette)</b>로 — 딸기우유 핑크 폴카도트 배경·블러시 핑크 깅엄 탑바·브라우저/폴더 탭 내비(데스크톱 상단 폴더 탭 · 모바일 플로팅 핑크 독)·하트 리본 카드 헤더·스크립트(Parisienne) 워드마크·연핑크 리마인더 바·동심원 진행률 링 · 테마 6종 전환 · 기능·데이터·localStorage 키 100% 유지</li>
+        <li>v3.0: <b>DeutschAtelier Edition</b> — 닫힌 학습 루프 세션(표준 10분 · 바쁜 날 3분: 복습 인출 → 새 패턴 → 말하기·쉐도잉 → 리포트, 오답 자동 복습 예약) · 데스크톱 3단 대시보드(좌 내비 레일 · 중앙 학습 · 우 To-Do 사이드바) · 주 16시간 루틴 v2(카테고리 타이머 · 요일별 막대 · Mein Muster 인사이트) · D-day 목표일 & Pre-A1→C1 경로 지도 · 언어별 색 닻 · 오늘의 문장 카드 1장 · 오답 보충(Weak Queue) · 어순 빌더 · 테마 6종·기존 데이터 100% 유지</li>
         <li>저장: IndexedDB + localStorage 미러 + JSON 파일 백업 (v1/v2 데이터 자동 마이그레이션)</li>
         <li>오프라인: 서비스 워커가 앱 셸·시드 데이터를 캐시</li>
         <li>iPhone 설치: Safari 공유 → <b>홈 화면에 추가</b> (HTTPS 필요)</li>

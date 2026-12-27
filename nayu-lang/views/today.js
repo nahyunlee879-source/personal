@@ -1,12 +1,21 @@
-import { fmtDay, esc, icon, pct, articleClass, toast } from '../ui.js';
-import { dueCounts, ensureDaily, ensureLangDaily, weeklyReport, claimQuest, questsForDay, syncStreak, levelForXp, activeLang, setDailyGoal, toggleMilestone } from '../store.js';
-import { todayKey, isDue, isMistakeToday } from '../fsrs.js';
+import { fmtDay, esc, icon, pct, articleClass, toast, speak, posLabel } from '../ui.js';
+import { dueCounts, ensureDaily, ensureLangDaily, weeklyReport, claimQuest, questsForDay, syncStreak, levelForXp, activeLang, setDailyGoal, toggleMilestone, recordShadowing } from '../store.js';
+import { todayKey, isDue, isMistakeToday, parseDayKey } from '../fsrs.js';
 import { characterImg, luaLine } from '../character.js';
 import { currentLevel, levelLabel, levelStats, recommendScenario, roadmapHtml, setLevel } from '../curriculum.js';
-import { langBarHtml, bindLangSwitch, langInfo, defaultTrackId } from '../langs.js';
+import { langBarHtml, bindLangSwitch, langInfo, defaultTrackId, ttsLang } from '../langs.js';
 import { weeklyPlan, milestoneList, GOAL_MIN_OPTIONS } from '../planner.js';
+import {
+  ROUTINE_CATS, routineWeek, normalizeRoutine, checklist, toggleManualCheck, getGoalDates, ddayLabel,
+  addRoutineLog, deleteRoutineLog, startTimer, stopTimer, cancelTimer, fmtHM, formatClock, timerElapsedMs,
+  catInfo, setRoutineStart, musterInsights, DAY_GOAL_MIN
+} from '../routine.js';
+import { anchorHtml, anchorSet } from '../anchors.js';
 
 const GOAL_LABEL = { work_holiday: '워홀', study: '유학', freelance: '외주', general: '일반' };
+
+/** v3.0: 오늘의 문장 카드 상태 (날짜가 바뀌면 초기화) */
+let sentState = { day: null, hidden: true, said: false };
 
 export function todayScenario(state, lang = null, level = null) {
   const cur = lang || state.profile.lang || 'de';
@@ -23,6 +32,14 @@ export function nextLesson(state, trackId) {
   return { track, lesson: next || null, doneCount: track.lessons.filter((l) => (state.lessonProgress[track.id + ':' + l.no] || {}).done).length };
 }
 
+/** 오늘의 문장 1장 (날짜 시드로 결정적 선택) */
+export function sentenceOfDay(state, lang, today) {
+  const pool = (state.sentences || []).filter((s) => (s.lang || 'de') === lang && !String(s.kind || '').startsWith('mine'));
+  if (!pool.length) return null;
+  const idx = Math.floor(parseDayKey(today).getTime() / 86400000) % pool.length;
+  return pool[idx];
+}
+
 let lastFreezeNotice = '';
 
 export function render(ctx) {
@@ -30,6 +47,7 @@ export function render(ctx) {
   const today = todayKey();
   const cur = activeLang(state);
   const info = langInfo(cur);
+  const tts = ttsLang(cur);
 
   // 하루 빠진 날이 있으면 스트릭 프리즈 자동 사용
   const sync = syncStreak(today);
@@ -62,7 +80,7 @@ export function render(ctx) {
   const todayXp = ld.xp || 0;
   const step1Done = (ld.reviews_done || 0) > 0 || dc.totalDue === 0;
   const step2Done = !!ld.lesson_done;
-  const step3Done = !!ld.output_done;
+  const step3Done = !!ld.output_done || (ld.shadowing_done || 0) > 0;
 
   // v2.2 주간 학습 플래너 + 목표 마일스톤
   const plan = weeklyPlan(state, today);
@@ -70,56 +88,222 @@ export function render(ctx) {
   const todayMin = Math.round((plan.perDay.find((x) => x.isToday) || {}).minutes || 0);
   const todayMinPct = Math.min(100, Math.round((todayMin / plan.goal) * 100));
 
-  // 오늘의 오답 환류 카드(가장 먼저 복습할 것) — 현재 언어
+  // v3.0 DeutschAtelier: 루틴 · 체크리스트 · D-day · 색 닻 · 오늘의 문장 · Mein Muster
+  const rw = routineWeek(state, today);
+  const cl = checklist(state, today, cur);
+  const r = normalizeRoutine(state.routine);
+  const timer = r.activeTimer;
+  const goals = getGoalDates(state, cur);
+  const mi = musterInsights(state, today);
+  const anchor = anchorSet(cur);
+  const sotd = sentenceOfDay(state, cur, today);
+  if (!sentState.day || sentState.day !== today) sentState = { day: today, hidden: true, said: false };
+  const dayMi = rw.perDay.find((x) => x.isToday) || { totalMin: 0 };
+  const dayGoalPct = Math.min(100, Math.round((dayMi.totalMin / DAY_GOAL_MIN) * 100));
+  const weekGoalDays = 5;
+  const weekActiveDays = rw.perDay.filter((x) => x.totalMin > 0 && !x.future).length;
+  const recentLogs = r.logs.slice(0, 6);
+
   const mistakes = langCards.filter((c) => isMistakeToday(c.fsrs, today) && isDue(c.fsrs, today)).slice(0, 3);
 
-  let ctaLabel = '오늘의 10분 시작';
-  let ctaRoute = '#/review';
-  if (step1Done && !step2Done) { ctaLabel = '오늘의 레슨 이어하기'; ctaRoute = '#/learn'; }
-  else if (step1Done && step2Done && !step3Done) { ctaLabel = '오늘의 말하기 시작'; ctaRoute = sc ? '#/speak/run/' + sc.id : '#/speak'; }
-  else if (step1Done && step2Done && step3Done) { ctaLabel = '오늘 10분 완료 ✓ (복습 더 하기)'; ctaRoute = '#/review'; }
-
-  const goals = (prof.goal || []).map((gm) => `<span class="chip static">${esc(GOAL_LABEL[gm] || gm)}</span>`).join('');
+  const goalsChips = (prof.goal || []).map((gm) => `<span class="chip static">${esc(GOAL_LABEL[gm] || gm)}</span>`).join('');
 
   const root = document.createElement('div');
   root.className = 'view view-today mood-' + lua.mood;
   root.innerHTML = `
     ${langBarHtml(state)}
 
-    <section class="lua-card lua-${lua.mood}">
-      <div class="lua-avatar">${characterImg({ mood: lua.mood, item: g.equippedItem || 'moon_beret', size: 80 })}</div>
-      <div class="lua-body">
-        <div class="lua-name"><b>LUA</b> 루아 <span class="lua-mood-chip">${esc(lua.moodLabel)}</span></div>
-        <p class="lua-line">“${esc(lua.line)}”</p>
-        <div class="lua-meta">
-          <span class="lua-pill level">Lv.${lv.level} ${esc(lv.title)}</span>
-          <span class="lua-pill">${g.xp} XP</span>
-          <span class="lua-pill">🔥 ${prof.streak || 0}일</span>
-          <span class="lua-pill" title="7일 연속마다 1개 지급 · 하루 빠지면 자동 사용">🧊 프리즈 ${g.streakFreeze || 0}</span>
+    <!-- v3.0 Atelier 히어로: 리본 타이틀 · 색 닻 · D-day · 루아 -->
+    <section class="atelier-hero" aria-label="오늘의 아틀리에">
+      <div class="atelier-grid">
+        <div class="atelier-main">
+          <span class="atelier-ribbon">HALLO, ${esc(String(prof.name || 'NAHYEON').toUpperCase())}</span>
+          <h1 class="atelier-title">NAYU <em>Lang</em> <small>Atelier</small></h1>
+          <p class="atelier-line">복습 → 새 패턴 → 말하기 → 리포트, 오늘도 닫힌 루프로.</p>
+          <p class="atelier-sub">작은 걸음을 매일, 리본 하나씩 묶듯이 ♡</p>
+          ${anchorHtml(cur)}
+          <div class="atelier-ddays" aria-label="중요한 일정">
+            <a class="dday-chip" href="#/roadmap">${esc(info.short)} A1 완료 <b>${esc(ddayLabel(goals.a1, today))}</b></a>
+            <a class="dday-chip soft" href="#/roadmap">${esc(info.short)} C1 도전 <b>${esc(ddayLabel(goals.c1, today))}</b></a>
+            <a class="dday-chip ghost" href="#/review">복습 대기 <b>${dc.totalDue}장</b></a>
+          </div>
         </div>
-        <div class="bar thin lua-xp-bar"><i style="width:${lv.progress}%"></i></div>
-        <div class="lua-xp-cap">${lv.next ? `다음 Lv.${lv.next.level} ${esc(lv.next.title)}까지 ${lv.toNext} XP` : '최고 레벨 Lv.10 마스터'}</div>
+        <div class="atelier-side">
+          <div class="atelier-avatar">${characterImg({ mood: lua.mood, item: g.equippedItem || 'moon_beret', size: 84 })}</div>
+          <div class="lua-meta atelier-pills">
+            <span class="lua-pill level">Lv.${lv.level} ${esc(lv.title)}</span>
+            <span class="lua-pill">${g.xp} XP</span>
+            <span class="lua-pill">🔥 ${prof.streak || 0}일</span>
+            <span class="lua-pill" title="7일 연속마다 1개 지급 · 하루 빠지면 자동 사용">🧊 ${g.streakFreeze || 0}</span>
+            <span class="lua-pill">${esc(lua.moodLabel)}</span>
+          </div>
+          <div class="bar thin lua-xp-bar"><i style="width:${lv.progress}%"></i></div>
+          <div class="lua-xp-cap">${lv.next ? `다음 Lv.${lv.next.level}까지 ${lv.toNext} XP` : '최고 레벨 Lv.10 마스터'}</div>
+        </div>
       </div>
+    </section>
+
+    <!-- v3.0 닫힌 학습 루프 세션 시작 -->
+    <section class="card session-cta" id="sessionCta" aria-label="오늘 세션 시작">
+      <div class="session-cta-head">
+        <div>
+          <span class="eyebrow">Heute lernen</span>
+          <h2 class="card-title">오늘 세션 <span class="mini-chip domain">${esc(info.short)} · ${esc(level)}</span></h2>
+          <p class="small muted">복습 인출 → 새 패턴 1개 → 소리 내어 말하기 → 리포트. 틀린 건 자동으로 다음 복습에 예약돼요.</p>
+        </div>
+        <div class="session-cta-lua">${characterImg({ mood: 'think', item: g.equippedItem || 'moon_beret', size: 52 })}</div>
+      </div>
+      <ol class="session-steps" aria-label="세션 단계">
+        <li><b>1. 복습</b><small>2~3분</small></li>
+        <li><b>2. 새 레슨</b><small>4분</small></li>
+        <li><b>3. 말하기·쉐도잉</b><small>2~3분</small></li>
+        <li><b>4. 리포트</b><small>30초</small></li>
+      </ol>
+      <div class="session-cta-btns">
+        <button class="btn primary btn-lg" data-go="#/session?mode=10">표준 세션 10분 시작</button>
+        <button class="btn soft" data-go="#/session?mode=3">바쁜 날 3분</button>
+      </div>
+      <p class="small muted">바쁜 날 3분도 스트릭 인정 · 주 5일 목표 · 프리즈 자동 · 실수 처벌(하트) 없어요.</p>
+      <div class="week-dots-row">
+        <div class="week-dots" role="img" aria-label="이번 주 ${weekActiveDays}일 공부, 목표 ${weekGoalDays}일">
+          ${rw.perDay.map((x) => `<span class="wd ${x.totalMin > 0 ? 'on' : ''} ${x.isToday ? 'today' : ''}">${esc(x.short)}</span>`).join('')}
+        </div>
+        <span class="small muted">주 <b>${weekActiveDays}</b>/${weekGoalDays}일 · 프리즈 ${g.streakFreeze || 0}회 남음</span>
+      </div>
+      <div class="today-min-row">
+        <span class="small">오늘 공부 <b>${Math.round(dayMi.totalMin)}분</b> · 하루 목표 ${DAY_GOAL_MIN}분 <span class="muted">(주 6일 × 2시간 40분 페이스)</span></span>
+        <span class="small muted">${dayGoalPct}%</span>
+      </div>
+      <div class="bar thin" role="progressbar" aria-label="오늘 목표 달성률" aria-valuenow="${dayGoalPct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${dayGoalPct}%"></i></div>
+    </section>
+
+    <!-- 나의 진전 -->
+    <section class="stat-grid">
+      <button class="stat-card" data-go="#/library">
+        <span class="stat-num">${lvlStats.studied}<small>/${lvlStats.cards}</small></span>
+        <span class="stat-label">학습한 ${esc(level)} 카드</span>
+      </button>
+      <button class="stat-card" data-go="#/weak">
+        <span class="stat-num">${mistakeToday}<small>장</small></span>
+        <span class="stat-label">오늘 오답 · 보충 →</span>
+      </button>
+      <button class="stat-card" data-go="#/me">
+        <span class="stat-num">${todayXp}<small>XP</small></span>
+        <span class="stat-label">오늘 XP · 이번 주 ${rep.reviews}장 복습</span>
+      </button>
+    </section>
+
+    <!-- v3.0 오늘의 문장 카드 1장 -->
+    ${sotd ? `
+    <section class="card sentence-card" id="sentenceCard" aria-label="오늘의 문장 카드">
+      <div class="sc-head">
+        <h2 class="card-title">오늘의 문장 카드 1장 <span class="mini-chip domain">${esc(info.short)} · ${esc(sotd.cefr || 'A1')}</span></h2>
+        <button class="btn xs ghost" data-sent-toggle>${sentState.hidden ? '가리기 해제' : '가리고 떠올리기'}</button>
+      </div>
+      <button class="sc-front" data-sent-speak aria-label="오늘의 문장 듣기: ${esc(sotd.text)}">
+        <span class="sc-ko">${esc(sotd.text_ko || sotd.text)}</span>
+        <span class="sc-foreign ${sentState.hidden ? 'masked' : ''}">${sentState.hidden ? '•••• •••• ••••' : esc(sotd.text)}</span>
+        <small class="sc-hint">${sentState.hidden ? '가린 채로 떠올린 뒤, 눌러서 듣고 확인해요' : '눌러서 다시 듣기'} · ${esc(sotd.tip || '소리 내어 3번')}</small>
+      </button>
+      <div class="btn-row sc-actions">
+        <button class="btn sm soft" data-sent-slow>${icon('speaker')} 천천히 듣기</button>
+        <button class="btn sm soft" data-sent-said>${sentState.said ? '말했어요 ✓' : '소리 내어 말했어요'}</button>
+      </div>
+    </section>` : ''}
+
+    <!-- v3.0 주 16시간 루틴 v2 -->
+    <section class="card routine-card" id="routineCard" aria-label="주 16시간 루틴">
+      <div class="routine-head">
+        <div>
+          <h2 class="card-title">주 16시간 루틴 v2 <span class="mini-chip domain">주 ${rw.goalH}시간</span></h2>
+          <p class="small muted">이번 주 <b>${fmtHM(rw.totalMin)}</b> / ${rw.goalH}시간 · ${esc(r.startDate)} 시작 · 주 6일 × 2시간 40분 · 앱 시간은 16시간 안에 포함돼요.</p>
+        </div>
+        <span class="big-pct" title="이번 주 달성률">${rw.pct}<small>%</small></span>
+      </div>
+      <div class="routine-cats" role="group" aria-label="루틴 카테고리 타이머 시작">
+        ${ROUTINE_CATS.map((c) => {
+          const catMin = rw.byCat[c.id] || 0;
+          const targetMin = c.hours * 60;
+          const cp = Math.min(100, Math.round((catMin / targetMin) * 100));
+          const running = timer && timer.cat === c.id;
+          return `<button class="routine-cat ${running ? 'running' : ''} ${timer && !running ? 'busy' : ''}" data-timer-cat="${c.id}" aria-label="${esc(c.label)} 타이머 시작 (주 ${c.hours}시간 목표)">
+            <span class="rc-top"><b>${c.icon} ${esc(c.short)}</b><small>주 ${c.hours}시간</small></span>
+            <span class="rc-label">${esc(c.label)}</span>
+            <span class="bar thin"><i style="width:${cp}%"></i></span>
+            <span class="rc-min">${fmtHM(catMin)} 기록</span>
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="routine-timer">
+        ${timer ? `
+          <span class="rt-dot" aria-hidden="true"></span>
+          <span class="rt-main"><b>${catInfo(timer.cat).icon} ${esc(catInfo(timer.cat).label)}</b> 타이머 작동 중</span>
+          <span class="rt-clock" data-timer-clock>${formatClock(timerElapsedMs(r, Date.now()))}</span>
+          <button class="btn sm primary" data-timer-stop>정지·기록</button>
+          <button class="btn sm ghost" data-timer-cancel>취소</button>`
+        : `<span class="small muted">카테고리를 누르면 타이머가 시작돼요 — 20초 이상이면 정지할 때 자동 기록.</span>`}
+      </div>
+      <div class="routine-week" role="img" aria-label="요일별 공부 분: ${rw.perDay.map((x) => `${x.short} ${Math.round(x.totalMin)}분`).join(', ')}">
+        ${rw.perDay.map((x) => `<div class="rw-day ${x.isToday ? 'today' : ''}">
+          <span class="rw-bar"><i style="height:${Math.min(100, Math.round((x.totalMin / rw.dayGoalMin) * 100))}%"></i></span>
+          <span class="rw-short">${esc(x.short)}</span>
+          <span class="rw-min">${x.totalMin ? Math.round(x.totalMin) + '분' : (x.future ? '' : '0')}</span>
+        </div>`).join('')}
+      </div>
+      <p class="small muted routine-note">막대 가득 = 하루 목표 2시간 40분(160분). 앱 학습 시간은 자동, 타이머·직접 기록은 아래에 쌓여요.</p>
+
+      <details class="routine-log-form">
+        <summary>+ 공부 시간 직접 기록 (타이머 없이)</summary>
+        <div class="rl-row">
+          <select id="rlCat" aria-label="카테고리">${ROUTINE_CATS.map((c) => `<option value="${c.id}">${c.icon} ${esc(c.label)}</option>`).join('')}</select>
+          <label class="rl-min-label"><input id="rlMin" type="number" min="1" max="600" value="30" inputmode="numeric" aria-label="분"> 분</label>
+          <input id="rlNote" type="text" placeholder="메모 (선택) 예: Nicos Weg 3과" maxlength="40" aria-label="메모">
+          <button class="btn sm primary" data-log-add>기록 추가</button>
+        </div>
+      </details>
+
+      ${recentLogs.length ? `
+      <ul class="routine-logs" aria-label="최근 학습 기록">
+        ${recentLogs.map((l) => `<li class="rl-item">
+          <span class="rl-cat">${catInfo(l.cat).icon}</span>
+          <span class="rl-main"><b>${esc(catInfo(l.cat).short)}</b> ${esc(l.note || '')}<small class="muted"> · ${esc(String(l.day).slice(5))}</small></span>
+          <span class="rl-time">${l.minutes >= 60 ? fmtHM(l.minutes) : l.minutes + '분'}</span>
+          <button class="icon-btn tiny" data-log-del="${esc(l.id)}" aria-label="기록 삭제">✕</button>
+        </li>`).join('')}
+      </ul>` : ''}
+
+      <details class="routine-start-edit">
+        <summary>시작일 바꾸기 (현재 ${esc(r.startDate)})</summary>
+        <div class="rl-row">
+          <input type="date" id="routineStart" value="${esc(r.startDate)}" aria-label="루틴 시작일">
+          <button class="btn sm soft" data-start-save>시작일 저장</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- v3.0 Mein Muster: 학습 패턴 인사이트 -->
+    <section class="card muster-card" id="musterCard" aria-label="학습 패턴 인사이트">
+      <span class="eyebrow">Mein Muster</span>
+      <h2 class="card-title">학습 패턴 인사이트</h2>
+      ${mi.empty ? `
+        <p class="small muted">아직 학습 로그가 없어요. 타이머로 한 번 기록하면 시간대·규칙성·지속시간 패턴이 여기 나타나요.</p>` : `
+        <div class="muster-grid">
+          <div class="muster-tile"><small>자주 하는 시간대</small><b>${esc(mi.timeOfDay)}</b></div>
+          <div class="muster-tile"><small>가장 꾸준한 요일</small><b>${esc(mi.bestDay)}</b></div>
+          <div class="muster-tile"><small>평균 기록 길이</small><b>${mi.avgMin}분</b></div>
+          <div class="muster-tile"><small>최다 카테고리</small><b>${esc(mi.favCat)}</b></div>
+          <div class="muster-tile"><small>기록한 날</small><b>${mi.activeDays}일</b></div>
+          <div class="muster-tile"><small>연속 기록</small><b>${mi.streak}일</b></div>
+        </div>
+        <p class="small muted muster-summary">${esc(mi.summary)}</p>`}
     </section>
 
     ${roadmapHtml(state, cur)}
 
-    <section class="hello">
-      <div class="hello-main">
-        <span class="eyebrow">${fmtDay(today, { weekdayOnly: true })} · ${esc(info.name)} ${esc(info.native)} · ${esc(level)}</span>
-        <h1>${esc(prof.name)} 님,<br>오늘의 <em>10분</em>.</h1>
-        <p class="lede">복습 ${dc.totalDue}장 → 레슨 1개 → 말하기 1개. ${esc(info.name)}로 고민 없이 버튼 하나로.</p>
-      </div>
-      <div class="streak-badge" title="연속 학습일">
-        <span class="streak-num">${prof.streak || 0}</span>
-        <span class="streak-label">연속일</span>
-      </div>
-    </section>
-
     <section class="card hero-card">
       <div class="hero-top">
         <div>
-          <h2 class="card-title">오늘의 10분 <span class="mini-chip domain" id="todayLevelChip">${esc(info.short)} · ${esc(level)}</span></h2>
+          <h2 class="card-title">오늘의 10분 <span class="mini-chip domain" id="todayLevelChip">${esc(info.short)} · ${esc(level)}</span> <span class="badge ${cl.done === cl.total ? 'badge-accent' : ''}" id="todayCheckBadge">${cl.done}/${cl.total}</span></h2>
           <p class="small muted">오늘 XP <b>${todayXp}</b> / ${xpGoal} · ${step1Done && step2Done && step3Done ? '3단계 완료!' : '남은 단계 ' + [step1Done, step2Done, step3Done].filter((x) => !x).length + '개'}</p>
         </div>
         <div class="ring" style="--p:${Math.min(100, pct(todayXp, xpGoal))}">
@@ -156,18 +340,19 @@ export function render(ctx) {
         </li>
       </ol>
 
-      <button class="btn primary block btn-lg" data-go="${ctaRoute}">${esc(ctaLabel)}</button>
-      <div class="goal-row">${goals}</div>
+      <div class="goal-row">${goalsChips}</div>
     </section>
 
     <section class="card v22-drills-card" id="drillHubCard">
-      <h2 class="card-title">오늘의 확장 드릴 <span class="mini-chip domain">v2.2 신규</span></h2>
-      <p class="small muted">5분 스와이프 · 문맥 빈칸 · 받아쓰기 · 병렬 읽기 — 전부 내 카드와 오늘 복습 큐로 이어져요.</p>
-      <div class="drill-hub-grid">
+      <h2 class="card-title">오늘의 드릴 <span class="mini-chip domain">v3.0 확장</span></h2>
+      <p class="small muted">5분 스와이프 · 문맥 빈칸 · 받아쓰기 · 병렬 읽기 · 오답 보충 · 어순 빌더 — 전부 내 카드와 오늘 복습 큐로 이어져요.</p>
+      <div class="drill-hub-grid drill-hub-grid-6">
         <button class="drill-hub-btn" data-go="#/play?tab=drops"><b>👆 5분 스와이프</b><small>Drops식 · 좌 몰라요 / 우 알아요</small></button>
         <button class="drill-hub-btn" data-go="#/play?tab=cloze"><b>🧩 문맥 빈칸</b><small>Clozemaster식 · 오답→복습</small></button>
         <button class="drill-hub-btn" data-go="#/play?tab=dictation"><b>🎧 받아쓰기</b><small>TTS 듣고 칩 조립·입력</small></button>
         <button class="drill-hub-btn" data-go="#/play?tab=reader"><b>📖 병렬 읽기</b><small>원문↔한국어 · 단어 1탭 추가</small></button>
+        <button class="drill-hub-btn" data-go="#/weak"><b>🔁 오답 보충</b><small>Weak Queue · 틀린 카드 4지선다</small></button>
+        <button class="drill-hub-btn" data-go="#/order"><b>🧩 어순 빌더</b><small>타일로 V2·문장괄호 조립</small></button>
       </div>
     </section>
 
@@ -189,11 +374,11 @@ export function render(ctx) {
         <div class="bar"><i style="width:${todayMinPct}%"></i></div>
       </div>
       <div class="plan-week" id="planWeek">
-        ${plan.perDay.map((d) => `
-          <div class="plan-day ${d.isToday ? 'today' : ''} ${d.met ? 'met' : ''} ${d.future ? 'future' : ''}" data-plan-day="${d.day}" data-min="${Math.round(d.minutes)}">
-            <span class="plan-day-bar"><i style="height:${Math.min(100, Math.round((d.minutes / plan.goal) * 100))}%"></i></span>
-            <span class="plan-day-label">${d.short}</span>
-            <span class="plan-day-min">${d.minutes ? Math.round(d.minutes) + '분' : (d.future ? '' : '0')}</span>
+        ${plan.perDay.map((dd) => `
+          <div class="plan-day ${dd.isToday ? 'today' : ''} ${dd.met ? 'met' : ''} ${dd.future ? 'future' : ''}" data-plan-day="${dd.day}" data-min="${Math.round(dd.minutes)}">
+            <span class="plan-day-bar"><i style="height:${Math.min(100, Math.round((dd.minutes / plan.goal) * 100))}%"></i></span>
+            <span class="plan-day-label">${dd.short}</span>
+            <span class="plan-day-min">${dd.minutes ? Math.round(dd.minutes) + '분' : (dd.future ? '' : '0')}</span>
           </div>`).join('')}
       </div>
       <p class="small muted plan-note" id="planNote">이번 주 달성 <b>${plan.daysMet}일</b> · 지난 날 기준 ${plan.pastRate}% · 목표까지 ${plan.remainingMin}분 남음</p>
@@ -202,11 +387,11 @@ export function render(ctx) {
         <div class="sub-title">마일스톤 체크리스트 <span class="mini-chip" id="msCount">${ms.done}/${ms.total} 완료</span></div>
         <p class="small muted">독일 워홀·미술사/예술경영·외주 영어 목표별 — 자동 판정(진도 계산) + 직접 체크 항목.</p>
       </div>
-      ${ms.groups.map((g) => `
-        <div class="milestone-group" data-ms-group="${g.id}">
-          <div class="milestone-group-head"><span class="ms-ico">${g.icon}</span><b>${esc(g.title)}</b><span class="small muted">${esc(g.desc)}</span><span class="ms-count">${g.done}/${g.total}</span></div>
+      ${ms.groups.map((gp) => `
+        <div class="milestone-group" data-ms-group="${gp.id}">
+          <div class="milestone-group-head"><span class="ms-ico">${gp.icon}</span><b>${esc(gp.title)}</b><span class="small muted">${esc(gp.desc)}</span><span class="ms-count">${gp.done}/${gp.total}</span></div>
           <div class="milestone-list">
-            ${g.items.map((it) => `
+            ${gp.items.map((it) => `
               <button class="milestone-item ${it.done ? 'done' : ''}" data-ms="${it.id}" data-ms-auto="${it.auto ? '1' : '0'}" ${it.auto ? 'disabled' : ''} aria-pressed="${it.done}">
                 <span class="ms-check">${it.done ? '✓' : ''}</span>
                 <span class="ms-main"><b>${esc(it.title)}</b><small>${esc(it.hint)}${it.auto ? ' · 자동' : (it.manualDate ? ' · ' + esc(String(it.manualDate).slice(5)) + ' 체크' : ' · 직접 체크')}</small></span>
@@ -245,21 +430,6 @@ export function render(ctx) {
       </div>
     </section>` : ''}
 
-    <section class="stat-grid">
-      <button class="stat-card" data-go="#/library">
-        <span class="stat-num">${lvlStats.studied}<small>/${lvlStats.cards}</small></span>
-        <span class="stat-label">학습한 ${esc(level)} 카드</span>
-      </button>
-      <button class="stat-card" data-go="#/me">
-        <span class="stat-num">${rep.reviews}<small>장</small></span>
-        <span class="stat-label">이번 주 ${esc(info.short)} 복습</span>
-      </button>
-      <button class="stat-card" data-go="${cur === 'de' ? '#/library?tab=quiz&mode=gender' : '#/learn?tab=grammar'}">
-        <span class="stat-num">${cur === 'de' ? 'der<span class="slash">/</span>die<span class="slash">/</span>das' : '문법'}</span>
-        <span class="stat-label">${cur === 'de' ? '성별 퀴즈 →' : '문법 드릴 →'}</span>
-      </button>
-    </section>
-
     <section class="card tip-card">
       <h2 class="card-title">오늘의 팁</h2>
       <p class="small">${esc(todayTip(state, today, cur))}</p>
@@ -294,10 +464,89 @@ export function render(ctx) {
       ctx.refresh();
       return;
     }
-    const cl = e.target.closest('[data-claim]');
-    if (cl) {
-      const ev = claimQuest(cl.getAttribute('data-claim'));
+    const clm = e.target.closest('[data-claim]');
+    if (clm) {
+      const ev = claimQuest(clm.getAttribute('data-claim'));
       if (ev) ctx.refresh();
+      return;
+    }
+
+    /* ---------- v3.0: 오늘의 문장 카드 ---------- */
+    if (e.target.closest('[data-sent-toggle]')) {
+      sentState.hidden = !sentState.hidden;
+      ctx.refresh();
+      return;
+    }
+    if (e.target.closest('[data-sent-speak]')) {
+      if (!sotd) return;
+      sentState.hidden = false;
+      speak(sotd.text, tts, { rate: 0.92 });
+      ctx.refresh();
+      return;
+    }
+    if (e.target.closest('[data-sent-slow]')) {
+      if (!sotd) return;
+      sentState.hidden = false;
+      speak(sotd.text, tts, { rate: 0.58 });
+      ctx.refresh();
+      return;
+    }
+    if (e.target.closest('[data-sent-said]')) {
+      if (!sotd) return;
+      sentState.hidden = false;
+      const first = !sentState.said;
+      sentState.said = true;
+      if (first) {
+        recordShadowing({ lang: cur, lineId: 'sotd-' + sotd.id });
+        toast('소리 내어 말했어요 ✓ +10 XP');
+      }
+      ctx.refresh();
+      return;
+    }
+
+    /* ---------- v3.0: 주 16시간 루틴 ---------- */
+    const tcat = e.target.closest('[data-timer-cat]');
+    if (tcat) {
+      const cat = tcat.getAttribute('data-timer-cat');
+      if (timer) {
+        toast(timer.cat === cat ? '이 타이머가 이미 작동 중이에요 — 정지하면 기록돼요' : `${catInfo(timer.cat).short} 타이머가 작동 중이에요. 먼저 정지해 주세요`, { warn: true });
+      } else if (startTimer(cat)) {
+        toast(`⏱ ${catInfo(cat).short} 타이머 시작 — 정지하면 자동 기록`);
+        ctx.refresh();
+      }
+      return;
+    }
+    if (e.target.closest('[data-timer-stop]')) {
+      const res = stopTimer();
+      if (res && res.log) toast(`⏱ ${catInfo(res.log.cat).short} ${res.log.minutes}분 기록 완료`);
+      else if (res && res.tooShort) toast('20초 미만이라 기록하지 않았어요', { warn: true });
+      ctx.refresh();
+      return;
+    }
+    if (e.target.closest('[data-timer-cancel]')) {
+      cancelTimer();
+      toast('타이머를 취소했어요');
+      ctx.refresh();
+      return;
+    }
+    if (e.target.closest('[data-log-add]')) {
+      const cat = root.querySelector('#rlCat') ? root.querySelector('#rlCat').value : 'skeleton';
+      const min = Number(root.querySelector('#rlMin') ? root.querySelector('#rlMin').value : 0);
+      const note = root.querySelector('#rlNote') ? root.querySelector('#rlNote').value.trim() : '';
+      if (!(min > 0)) { toast('1분 이상 입력해 주세요', { warn: true }); return; }
+      const log = addRoutineLog(cat, min, note);
+      if (log) { toast(`+ ${catInfo(cat).short} ${log.minutes}분 기록`); ctx.refresh(); }
+      return;
+    }
+    const del = e.target.closest('[data-log-del]');
+    if (del) {
+      if (deleteRoutineLog(del.getAttribute('data-log-del'))) { toast('기록을 삭제했어요'); ctx.refresh(); }
+      return;
+    }
+    if (e.target.closest('[data-start-save]')) {
+      const inp = root.querySelector('#routineStart');
+      if (inp && setRoutineStart(inp.value)) { toast('루틴 시작일을 저장했어요'); ctx.refresh(); }
+      else toast('날짜를 확인해 주세요', { warn: true });
     }
   });
   return root;
@@ -311,7 +560,8 @@ function todayTip(state, today, cur) {
       '독일어 명사는 관사(der/die/das)를 같이 소리 내어 읽어야 성(性)이 같이 붙어요.',
       '공식 콘텐츠(Nicos Weg·VHS)는 앱에 복제하지 않고 링크로 열어요. 완료만 체크하세요.',
       '배우기 탭의 문법 드릴에서 틀린 문제는 해당 카드가 오늘 복습 큐로 바로 들어가요.',
-      '일주일에 한 번은 ‘나’ 탭에서 JSON 백업을 받아 두세요. 기기 변경 대비예요.'
+      '일주일에 한 번은 ‘나’ 탭에서 JSON 백업을 받아 두세요. 기기 변경 대비예요.',
+      '세션 10분은 복습 → 새 패턴 → 말하기 → 리포트의 닫힌 루프예요. 바쁜 날엔 3분만 해도 스트릭이 이어져요.'
     ],
     en: [
       '외주 표현은 역할극에서 입으로 먼저 말해 본 뒤에 모범답안을 열어요.',

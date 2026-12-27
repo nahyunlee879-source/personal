@@ -1,5 +1,5 @@
 /* ============================================================
- * sw.js — NAYU Lang v2.5.0 서비스 워커 (오프라인 앱 셸 + 시드·리더 캐시 + 3D·버터 컷아웃·픽셀 루아·폰트 에셋)
+ * sw.js — NAYU Lang v3.0.0 서비스 워커 (오프라인 앱 셸 + 시드·리더 캐시 + 3D·버터 컷아웃·픽셀 루아·폰트 에셋)
  * ------------------------------------------------------------
  * 전략
  *  - 앱 셸(HTML/CSS/JS/아이콘/manifest/seed/3D·버터·픽셀 루아 png/폰트): precache + stale-while-revalidate
@@ -8,7 +8,7 @@
  *  - 외부 도메인(공식 콘텐츠 링크·오디오): 가로채지 않음
  * 버전 문자열을 올리면 activate에서 옛 캐시를 지운다.
  * ============================================================ */
-const VERSION = 'v2.5.0';
+const VERSION = 'v3.0.0';
 const CACHE = 'nayu-lang-' + VERSION;
 const SHELL = [
   './',
@@ -25,6 +25,9 @@ const SHELL = [
   './stats.js',
   './planner.js',
   './butter.js',
+  './routine.js',
+  './anchors.js',
+  './shell.js',
   './views/today.js',
   './views/review.js',
   './views/learn.js',
@@ -38,6 +41,10 @@ const SHELL = [
   './views/dictation.js',
   './views/reader.js',
   './views/me.js',
+  './views/session.js',
+  './views/roadmap.js',
+  './views/weak.js',
+  './views/order.js',
   './data/seed.json',
   './data/reader.json',
   './manifest.webmanifest',

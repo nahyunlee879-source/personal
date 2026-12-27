@@ -1,9 +1,8 @@
 /* ============================================================
  * store.js — 상태 저장소 (IndexedDB 주 저장소 + localStorage 미러 + JSON 백업)
  * ------------------------------------------------------------
- * NAYU Lang v2.3: Cozy Pixel RPG Edition — v2.2 4언어(독일어·영어·프랑스어·중국어) 분리 통계 · 게이미피케이션
- *  + v2.2 벤치마크 확장(Drops 스와이프 · 문맥 빈칸 Cloze · 받아쓰기 · 병렬 읽기 리더 · 주간 플래너)
- *  + v2.3 픽셀 RPG 기본 테마(pixel) · 픽셀 아트 루아 스프라이트 8종(기능·데이터 100% 보존).
+ * NAYU Lang v3.0: DeutschAtelier Edition — v3.0 닫힌 학습 루프 세션 · 주 16시간 루틴 트래커 · D-day 목표 · Mein Muster
+ *  + v2.x 4언어(독일어·영어·프랑스어·중국어) 분리 통계 · 게이미피케이션 · 드릴 · 플래너 (데이터 100% 보존).
  *  - 주 저장소: IndexedDB  DB 'nayu_lang_v2' / store 'kv' / key 'state' (v1과 동일 — 자동 마이그레이션)
  *  - 백업 미러: localStorage 'nayu.lang.v2.state' (v1과 동일 키 유지)
  *  - 파일 백업: JSON Export/Import (backup 엔티티)
@@ -15,10 +14,11 @@ import {
   levelForXp, itemUnlocked, badgeById, itemById, questsForDay
 } from './gamification.js';
 import { toast } from './ui.js';
+import { freshRoutine, freshGoals, normalizeRoutine, normalizeGoals } from './routine.js';
 
 export const APP_ID = 'nayu-lang';
-export const APP_VERSION = '2.5.0';
-export const STATE_VERSION = 7;
+export const APP_VERSION = '3.0.0';
+export const STATE_VERSION = 8;
 export const LS_KEY = 'nayu.lang.v2.state';
 export const LANG_CODES = ['de', 'en', 'fr', 'zh'];
 const DB_NAME = 'nayu_lang_v2';
@@ -175,7 +175,10 @@ export function buildFreshState(fromSeed = seed) {
     // v2.2: 병렬 읽기 리더 카탈로그 · 읽기 완료 기록 · 플래너 수동 체크
     reader: reader || null,
     readingDone: {},
-    planner: { manual: {} }
+    planner: { manual: {} },
+    // v3.0: 주 16시간 루틴(로그·타이머) + 언어별 D-day 목표일
+    routine: freshRoutine(),
+    goals: freshGoals()
   };
 }
 
@@ -233,6 +236,9 @@ function migrate(st) {
   if (!st.readingDone || typeof st.readingDone !== 'object') st.readingDone = {};
   if (!st.planner || typeof st.planner !== 'object') st.planner = { manual: {} };
   if (!st.planner.manual || typeof st.planner.manual !== 'object') st.planner.manual = {};
+  // v3.0: 주 16시간 루틴 · D-day 목표일 — 기존 기록은 그대로 두고 새 필드만 정규화해 채운다
+  st.routine = normalizeRoutine(st.routine);
+  st.goals = normalizeGoals(st.goals);
 
   // 단어 카드: 기존 학습 상태 유지 + 새 시드 카드 증분 반영(4언어)
   if (!Array.isArray(st.vocab)) st.vocab = [];
@@ -561,8 +567,10 @@ export function recordReview(cardId, rating, opts = {}) {
     addMinutes(d, ld, 0.5);
     d.ratings[rating] = (d.ratings[rating] || 0) + 1;
     ld.ratings[rating] = (ld.ratings[rating] || 0) + 1;
-    d.xp += 5; ld.xp += 5;
-    st.gamification.xp += 5;
+    // v3.0: 세션 인출처럼 보너스 XP를 주고 싶을 때 opts.bonusXp (기본 0 → 기존과 동일 5 XP)
+    const gain = 5 + Math.max(0, Math.min(30, Number(opts.bonusXp) || 0));
+    d.xp += gain; ld.xp += gain;
+    st.gamification.xp += gain;
     const g = st.gamification;
     g.counters.reviews = (g.counters.reviews || 0) + 1;
     if (wasMistake && (rating === 'good' || rating === 'easy')) g.counters.mistakesCleared = (g.counters.mistakesCleared || 0) + 1;
