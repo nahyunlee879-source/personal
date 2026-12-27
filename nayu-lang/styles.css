@@ -77,6 +77,7 @@ html[data-theme="butter"] {
   --lavender: #dfd7f7;
   --sage: #e3ebd8;
   --ring-track: #f1e7dc;
+  --ring-1: #3d2b24; --ring-2: #d18a9c; --ring-3: #d7b269; --ring-4: #8fb79b;
   --bg: #fdf8f0;
   --bg-image:
     radial-gradient(circle at 1px 1px, rgba(206, 168, 138, .26) 1.15px, transparent 1.9px),
@@ -1980,6 +1981,7 @@ html[data-theme="pixel"] .boot-mark {
   background: var(--accent); color: #1a162b; font-family: var(--font-pixel-en); font-size: 20px;
 }
 
+
 /* 아주 좁은 화면 보정 */
 @media (max-width: 360px) {
   html[data-theme="pixel"] .theme-grid { grid-template-columns: 1fr; }
@@ -2549,4 +2551,711 @@ html[data-theme="butter"] .boot-mark { border-radius: 50%; background: var(--esp
   html[data-theme="butter"] .stat-num { font-size: 21px; }
   html[data-theme="butter"] .tab-label { font-size: 9.5px; }
   html[data-theme="butter"] .roadmap-step { min-height: 88px; }
+}
+
+/* ============================================================
+ * v2.5 — Coquette Pink Diary Edition (html[data-theme="coquette"], 기본 테마)
+ * 딸기우유 핑크 #f8e5e8 · 소프트 크림 #fdf8f5 · 피치/로즈 #f0b5c4 · 뮤트 베리/코코아 #4a3d40 · #7a686c
+ * 폴카도트 배경 · 블러시 핑크 깅엄 탑바 + 레이스 · 브라우저/폴더 탭 내비(데스크톱 상단 · 모바일 하단 독)
+ * 하트 필 배지 · 패턴 헤더 카드 · 스크립트(Parisienne) 워드마크 · 연핑크 리마인더 바 · 동심원 진행률 링
+ * ============================================================ */
+@font-face {
+  font-family: 'Parisienne';
+  font-style: normal; font-weight: 400; font-display: swap;
+  src: url('./assets/fonts/Parisienne-Regular.woff2') format('woff2');
+}
+:root {
+  --font-script: 'Parisienne', 'Snell Roundhand', 'Apple Chancery', 'Cormorant Garamond', cursive;
+  --font-serif-coq: 'Cormorant Garamond', 'Gowun Batang', 'Nanum Myeongjo', 'AppleMyungjo', 'Noto Serif KR', 'Noto Serif CJK KR', Georgia, serif;
+}
+
+html[data-theme="coquette"] {
+  color-scheme: light;
+  font-variant-numeric: lining-nums;
+  --cream: #fdf8f5;
+  --milk: #f8e5e8;
+  --blush: #fbe3e9;
+  --blush-2: #f0b5c4;
+  --peach: #fbede0;
+  --butter: #fbf0cf;
+  --mint: #e3f0e4;
+  --lavender: #ece5f8;
+  --sage: #e6efe2;
+  --berry: #a8506b;
+  --berry-deep: #94405c;
+  --rose: #c4677f;
+  --ring-track: #f6e3e8;
+  --ring-1: #a8506b; --ring-2: #e28fa7; --ring-3: #e6b27a; --ring-4: #8fb79b;
+  --bg: #fdf8f5;
+  --bg-image:
+    radial-gradient(circle at 2px 2px, rgba(240, 181, 196, .55) 1.3px, transparent 1.75px),
+    radial-gradient(900px 520px at 104% -8%, rgba(248, 229, 232, .95), transparent 62%),
+    radial-gradient(760px 460px at -12% 4%, rgba(251, 237, 224, .85), transparent 58%),
+    radial-gradient(700px 420px at 50% 112%, rgba(252, 238, 241, .90), transparent 60%);
+  --surface: #ffffff;
+  --surface-2: #fdf2f5;
+  --ink: #4a3d40;
+  --muted: #78666a;
+  --line: #f2dce2;
+  --line-2: #f8eaee;
+  --accent: #be5f7b;
+  --accent-ink: #a8506b;
+  --accent-soft: #fbe1e8;
+  --accent-2: #f2b3c3;
+  --accent-contrast: #ffffff;
+  --der: #5e7fb0; --der-soft: #e7eef8;
+  --die: #b75d7d; --die-soft: #fbe2ea;
+  --das: #5f8a6c; --das-soft: #e4f0e4;
+  --ok: #54896a; --warn: #a9742f; --bad: #bc5a63;
+  --shadow: 0 14px 30px -18px rgba(184, 92, 121, .42), inset 0 1px 0 rgba(255, 255, 255, .9);
+  --card-border: 1px solid var(--line);
+  --top-bg: #fff7f5; --tab-bg: #fff9f7;
+  --radius: 26px; --radius-sm: 16px; --radius-lg: 30px;
+  --head-font: var(--font-serif-coq);
+  --glass: none;
+  --top-h: 58px;
+  --tab-h: 62px; --tab-gap: 30px;
+  --tabbar-h: calc(62px + env(safe-area-inset-bottom));
+}
+
+html[data-theme="coquette"] ::selection { background: var(--blush-2); color: #4a3d40; }
+html[data-theme="coquette"] :focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; border-radius: 10px; }
+html[data-theme="coquette"] a { color: var(--berry); }
+html[data-theme="coquette"] .skip-link { border-radius: 999px; background: var(--berry); color: #fff; }
+html[data-theme="coquette"] kbd { border-radius: 7px; border: 1px solid var(--line); background: var(--surface-2); font-family: var(--font-mono); }
+html[data-theme="coquette"] body {
+  background: var(--bg-image), var(--bg);
+  background-size: 22px 22px, auto, auto, auto;
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+  letter-spacing: -.012em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 탑바: 블러시 핑크 깅엄 + 레이스 스캘럽 ---------- */
+html[data-theme="coquette"] .topbar {
+  height: calc(58px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 16px 0 14px;
+  border-bottom: 1px solid #f2cbd5;
+  background:
+    repeating-linear-gradient(90deg, rgba(240, 181, 196, .27) 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(0deg, rgba(240, 181, 196, .27) 0 10px, transparent 10px 20px),
+    linear-gradient(180deg, #fffcfb, #fff3f1);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: 0 6px 16px -14px rgba(184, 92, 121, .55);
+}
+html[data-theme="coquette"] .topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 7px; pointer-events: none; z-index: 2;
+  background: radial-gradient(circle at 7px 0, #fffdfc 5.6px, rgba(242, 203, 213, .95) 6.1px, transparent 6.7px) 0 0 / 14px 7px repeat-x;
+}
+html[data-theme="coquette"] .brand { gap: 9px; }
+html[data-theme="coquette"] .brand-mark {
+  width: 34px; height: 34px; border-radius: 50%; padding-top: 3px;
+  background: radial-gradient(circle at 35% 28%, #f7b9c9, #e589a4 70%, #d9758f);
+  color: #fff; border: 2px solid #fff;
+  font-family: var(--font-script); font-size: 22px; font-weight: 400; letter-spacing: 0;
+  box-shadow: 0 4px 10px -4px rgba(184, 92, 121, .65);
+}
+html[data-theme="coquette"] .brand-text { align-items: baseline; gap: 5px; }
+html[data-theme="coquette"] .brand-text b { font-family: var(--font-script); font-weight: 400; font-size: 27px; line-height: 1; letter-spacing: .01em; color: var(--berry); }
+html[data-theme="coquette"] .brand-text small { font-family: var(--font-serif-coq); font-style: italic; font-size: 13px; letter-spacing: .02em; color: var(--muted); text-transform: none; }
+html[data-theme="coquette"] .top-right { gap: 5px; }
+html[data-theme="coquette"] .top-right::before { content: ""; width: 24px; height: 18px; margin-right: 2px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2032%27%3E%3Cpath%20d%3D%27M24%2016c-5-9-15-11-19-7-3%204%200%2011%206%2012%204%201%209-1%2013-5z%27%20fill%3D%27%23F8CFDA%27%20stroke%3D%27%23E58BA5%27%20stroke-width%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M24%2016c5-9%2015-11%2019-7%203%204%200%2011-6%2012-4%201-9-1-13-5z%27%20fill%3D%27%23F8CFDA%27%20stroke%3D%27%23E58BA5%27%20stroke-width%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M23%2018c-2%204-4%208-8%2011M25%2018c2%204%204%208%208%2011%27%20fill%3D%27none%27%20stroke%3D%27%23E58BA5%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2716%27%20r%3D%273.2%27%20fill%3D%27%23FCE3EA%27%20stroke%3D%27%23E58BA5%27%20stroke-width%3D%271.6%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; opacity: .9; }
+html[data-theme="coquette"] .top-date {
+  background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+  font-size: 11px; color: var(--muted); box-shadow: 0 2px 6px -4px rgba(184, 92, 121, .45);
+}
+html[data-theme="coquette"] .net-dot { width: 7px; height: 7px; background: #7fbd93; box-shadow: 0 0 0 3px rgba(127, 189, 147, .22); }
+html[data-theme="coquette"] .top-right .icon-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff;
+  color: var(--berry); box-shadow: 0 2px 6px -4px rgba(184, 92, 121, .45);
+}
+html[data-theme="coquette"] .top-right .icon-btn:hover { background: var(--surface-2); }
+
+/* ---------- 내비게이션: 모바일 = 플로팅 핑크 독 (기본) ---------- */
+html[data-theme="coquette"] .tabbar {
+  position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+  height: auto; max-width: 520px; margin: 0 auto;
+  padding: 7px 8px; gap: 4px;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) 40px;
+  align-items: center;
+  border: 1px solid #f0c6d2; border-radius: 24px;
+  background: linear-gradient(180deg, #fffdfc, #fbebef);
+  box-shadow: 0 16px 32px -18px rgba(184, 92, 121, .6), inset 0 1px 0 #fff;
+  backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1);
+}
+html[data-theme="coquette"] .tab {
+  flex-direction: column; gap: 2px; min-height: 48px; padding: 5px 2px 4px;
+  border-radius: 16px; border: 1px solid transparent; background: transparent;
+  color: #7a5a62; font-weight: 700;
+  transition: background .18s, color .18s, box-shadow .18s;
+}
+html[data-theme="coquette"] .tab-icon {
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .92); color: var(--rose);
+  box-shadow: inset 0 0 0 1px rgba(240, 181, 196, .6);
+}
+html[data-theme="coquette"] .tab-icon svg { width: 14px; height: 14px; }
+html[data-theme="coquette"] .tab-label { font-size: 10px; letter-spacing: -.01em; }
+html[data-theme="coquette"] .tab.on {
+  color: var(--berry); background: linear-gradient(180deg, #fde6ec, #f8d2dd);
+  box-shadow: inset 0 0 0 1px #f2bfcd, 0 6px 12px -8px rgba(184, 92, 121, .55);
+  font-weight: 800;
+}
+html[data-theme="coquette"] .tab.on .tab-icon { background: linear-gradient(180deg, #cf6f8b, #b85775); color: #fff; box-shadow: none; transform: none; }
+html[data-theme="coquette"] .tab:active { transform: scale(.96); }
+html[data-theme="coquette"] .dock-lua {
+  display: grid; place-items: center; justify-self: center;
+  width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, #fff, #fce3ea 70%, #f6cbd7);
+  border: 2px solid #fff; box-shadow: 0 0 0 1px #f0c6d2, 0 3px 8px -4px rgba(184, 92, 121, .5);
+}
+html[data-theme="coquette"] .dock-lua img { width: 34px; height: 34px; object-fit: contain; display: block; }
+html[data-theme="coquette"] .view-root { padding: 10px 16px calc(92px + env(safe-area-inset-bottom)); }
+html[data-theme="coquette"] .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+/* ---------- 내비게이션: 데스크톱 = 상단 브라우저/폴더 탭 ---------- */
+@media (min-width: 720px) {
+  html[data-theme="coquette"] body { padding-top: 54px; }
+  html[data-theme="coquette"] .tabbar {
+    top: 0; bottom: auto; left: 0; right: 0;
+    max-width: 780px; height: 54px; margin: 0 auto;
+    padding: 8px 8px 0; gap: 5px;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) 46px;
+    align-items: end;
+    border: 0; border-radius: 0; box-shadow: none;
+    /* 스크롤된 본문이 탭 사이로 비치지 않도록 몸통 배경(폴카도트·고정)과 같은 배경을 깐다 */
+    background: var(--bg-image), var(--bg);
+    background-size: 22px 22px, auto, auto, auto;
+    background-attachment: fixed;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  html[data-theme="coquette"] .tab {
+    flex-direction: row; gap: 7px; min-height: 44px; padding: 6px 8px 8px;
+    border-radius: 16px 16px 0 0; border: 1px solid #f1cbd5; border-bottom: 0;
+    background: linear-gradient(180deg, #fae7eb, #f4d4dc);
+    color: #6f5058; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85);
+    position: relative;
+  }
+  html[data-theme="coquette"] .tab:nth-child(2) { background: linear-gradient(180deg, #fcf0e7, #f7dfd2); border-color: #f2d4c5; }
+  html[data-theme="coquette"] .tab:nth-child(3) { background: linear-gradient(180deg, #fbf5ec, #f6e7e1); border-color: #f0dad3; }
+  html[data-theme="coquette"] .tab:nth-child(4) { background: linear-gradient(180deg, #fae7ec, #f3d6de); border-color: #f1cbd5; }
+  html[data-theme="coquette"] .tab:nth-child(5) { background: linear-gradient(180deg, #fcf1e9, #f7e0d6); border-color: #f2d4c5; }
+  html[data-theme="coquette"] .tab-icon { width: 22px; height: 22px; background: rgba(255, 255, 255, .85); }
+  html[data-theme="coquette"] .tab-icon svg { width: 13px; height: 13px; }
+  html[data-theme="coquette"] .tab-label { font-size: 12px; letter-spacing: 0; }
+  html[data-theme="coquette"] .tab.on {
+    min-height: 50px; padding-top: 10px;
+    background: #fffdfb; color: var(--berry);
+    border-color: #efc4cf;
+    box-shadow: 0 -6px 14px -10px rgba(184, 92, 121, .55), inset 0 1px 0 #fff;
+  }
+  html[data-theme="coquette"] .tab.on .tab-icon { background: linear-gradient(180deg, #cf6f8b, #b85775); color: #fff; }
+  html[data-theme="coquette"] .tab.on::after {
+    content: "♥"; position: absolute; top: -8px; right: 8px;
+    width: 16px; height: 16px; display: grid; place-items: center;
+    font-size: 8px; line-height: 1; color: #fff; border-radius: 50%;
+    background: linear-gradient(180deg, #f3a3b8, #e1849f);
+    box-shadow: 0 2px 5px -2px rgba(184, 92, 121, .6);
+  }
+  html[data-theme="coquette"] .dock-lua { width: 38px; height: 38px; margin-bottom: 8px; }
+  html[data-theme="coquette"] .dock-lua img { width: 38px; height: 38px; }
+  html[data-theme="coquette"] .topbar {
+    top: 54px;
+    padding-left: max(16px, calc((100vw - 780px) / 2 + 16px));
+    padding-right: max(16px, calc((100vw - 780px) / 2 + 12px));
+  }
+  html[data-theme="coquette"] .view-root { padding-top: 14px; padding-bottom: 56px; }
+  html[data-theme="coquette"] .toast { bottom: 26px; }
+}
+
+/* ---------- 타이포그래피 ---------- */
+html[data-theme="coquette"] .page-head { padding: 14px 4px 12px; }
+html[data-theme="coquette"] .eyebrow { font-family: var(--font-sans); font-size: 10px; letter-spacing: .14em; color: #7f676d; gap: 6px; }
+html[data-theme="coquette"] .eyebrow::before { content: "♡"; width: auto; height: auto; background: none; opacity: 1; font-size: 12px; line-height: 1; color: var(--rose); }
+html[data-theme="coquette"] h1 {
+  font-family: var(--font-serif-coq); font-weight: 700;
+  font-size: clamp(30px, 8vw, 38px); line-height: 1.16; letter-spacing: -.012em;
+  color: #3f3235; margin: 8px 0 8px;
+}
+html[data-theme="coquette"] h1 em {
+  font-family: var(--font-serif-coq); font-style: italic; font-weight: 600; color: var(--berry);
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2744%27%20height%3D%277%27%20viewBox%3D%270%200%2044%207%27%3E%3Cpath%20d%3D%27M1%204.6Q6%201.2%2011%204.6T21%204.6T31%204.6T41%204.6%27%20fill%3D%27none%27%20stroke%3D%27%23E58BA5%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") repeat-x left calc(100% - 2px) / 44px 7px;
+  padding-bottom: 8px;
+}
+html[data-theme="coquette"] .lede { font-size: 13px; line-height: 1.6; color: var(--muted); }
+html[data-theme="coquette"] .small { font-size: 12px; line-height: 1.55; }
+html[data-theme="coquette"] .small.muted, html[data-theme="coquette"] .muted { color: var(--muted); }
+
+/* ---------- 카드 + 패턴 리본 헤더 ---------- */
+html[data-theme="coquette"] .card {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(180deg, #ffffff, #fffcfc);
+  box-shadow: var(--shadow);
+  padding: 18px 16px; margin-bottom: 16px;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html[data-theme="coquette"] .card-title {
+  display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  font-family: var(--font-serif-coq); font-weight: 700; font-size: 18.5px; letter-spacing: -.005em;
+  color: #7e4356; padding: 4px 13px 5px 10px; margin-bottom: 10px;
+  border-radius: 12px 14px 14px 4px;
+  background:
+    radial-gradient(circle at 3px 3px, rgba(255, 255, 255, .8) 1.2px, transparent 1.5px) 0 0 / 8px 8px,
+    linear-gradient(180deg, #fce8ec, #f9dbe3);
+  border: 1px solid #f4cfd8;
+}
+html[data-theme="coquette"] .card-title::before { content: "♥"; font-size: 11px; line-height: 1; color: #e0849c; margin-top: 1px; }
+html[data-theme="coquette"] .card-title .muted { color: #7d6269; }
+html[data-theme="coquette"] .small-title { font-size: 16px; }
+html[data-theme="coquette"] .big-pct {
+  font-family: var(--font-sans); font-size: 15px; font-weight: 800; color: var(--berry);
+  background: #fff; border: 1px solid #f2cbd6; border-radius: 999px; padding: 4px 11px; line-height: 1.2;
+  box-shadow: 0 4px 10px -8px rgba(184, 92, 121, .55);
+}
+
+/* ---------- 버튼 ---------- */
+html[data-theme="coquette"] .btn {
+  border-radius: 999px; border: 1px solid transparent;
+  background: var(--surface-2); color: #55464a;
+  font-family: var(--font-sans); font-weight: 700; font-size: 13px;
+  min-height: 42px; padding: 9px 15px; box-shadow: none;
+}
+html[data-theme="coquette"] .btn:active { transform: scale(.97); }
+html[data-theme="coquette"] .btn.primary {
+  background: linear-gradient(180deg, #b85775, #a34866); color: #fff; border-color: transparent;
+  box-shadow: 0 10px 18px -10px rgba(168, 75, 105, .7), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+html[data-theme="coquette"] .btn.soft { background: #fce3ea; color: #8e4360; border-color: #f6cfd9; }
+html[data-theme="coquette"] .btn.ghost { background: #fff; border-color: var(--line); color: #5a4a4d; }
+html[data-theme="coquette"] .btn.danger { background: var(--bad); color: #fff; }
+html[data-theme="coquette"] .btn.sm { min-height: 34px; padding: 6px 12px; font-size: 12px; }
+html[data-theme="coquette"] .btn.xs { min-height: 30px; padding: 4px 10px; font-size: 11.5px; }
+html[data-theme="coquette"] .btn-lg { min-height: 50px; font-size: 15px; border-radius: 999px; }
+html[data-theme="coquette"] .btn[disabled] { opacity: .55; box-shadow: none; }
+html[data-theme="coquette"] .btn.primary[disabled] { background: var(--surface-2); color: var(--muted); opacity: 1; border-color: var(--line-2); }
+html[data-theme="coquette"] .btn svg { width: 15px; height: 15px; }
+html[data-theme="coquette"] .btn.primary kbd { background: rgba(255, 255, 255, .92); border-color: transparent; color: #8e4360; }
+
+/* ---------- 칩 · 배지 · 필 ---------- */
+html[data-theme="coquette"] .chip { border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #7a6569; padding: 5px 11px; font-size: 12px; font-family: var(--font-sans); }
+html[data-theme="coquette"] .chip.on { background: linear-gradient(180deg, #b85775, #a34866); border-color: transparent; color: #fff; font-weight: 700; }
+html[data-theme="coquette"] .chip.static { background: var(--surface-2); border-color: transparent; color: #7a6569; }
+html[data-theme="coquette"] .chip.static.warn { color: var(--warn); border-color: var(--warn); }
+html[data-theme="coquette"] .chip.tiny { padding: 3px 9px; font-size: 11px; }
+html[data-theme="coquette"] .badge { border-radius: 999px; border: 1px solid var(--line-2); background: #fff; color: #7a6569; font-family: var(--font-sans); font-size: 10.5px; padding: 2px 8px; }
+html[data-theme="coquette"] .badge-accent { background: linear-gradient(180deg, #b85775, #a34866); color: #fff; border-color: transparent; }
+html[data-theme="coquette"] .badge-soft { background: var(--blush); color: #8e4360; border-color: transparent; }
+html[data-theme="coquette"] .mini-chip { border-radius: 999px; border: 1px solid var(--line-2); background: #fff; color: #7a6569; font-family: var(--font-sans); font-size: 10.5px; padding: 2px 8px; }
+html[data-theme="coquette"] .mini-chip.domain { background: var(--blush); color: #8e4360; border-color: transparent; }
+html[data-theme="coquette"] .mini-chip.new { background: var(--butter); color: #72541a; border-color: transparent; }
+html[data-theme="coquette"] .pill { border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface-2); font-size: 12.5px; padding: 5px 11px; }
+html[data-theme="coquette"] .ok-mark { color: var(--ok); }
+html[data-theme="coquette"] .ok-line { color: var(--ok); }
+
+/* ---------- der / die / das 파스텔 필 배지 ---------- */
+html[data-theme="coquette"] .article-badge { border-radius: 999px; border: 1px solid transparent; padding: .12em .55em .18em; font-family: var(--font-serif-coq); }
+html[data-theme="coquette"] .article-badge.der { color: var(--der); background: var(--der-soft); }
+html[data-theme="coquette"] .article-badge.die { color: var(--die); background: var(--die-soft); }
+html[data-theme="coquette"] .article-badge.das { color: var(--das); background: var(--das-soft); }
+html[data-theme="coquette"] .word-art {
+  width: 40px; height: 26px; padding: 0; border-radius: 999px !important;
+  display: grid; place-items: center; font-family: var(--font-serif-coq);
+  font-size: 14px; font-weight: 600; line-height: 1; opacity: 1;
+  background: var(--surface-2); color: var(--muted);
+}
+html[data-theme="coquette"] .word-art.der { color: var(--der); background: var(--der-soft); }
+html[data-theme="coquette"] .word-art.die { color: var(--die); background: var(--die-soft); }
+html[data-theme="coquette"] .word-art.das { color: var(--das); background: var(--das-soft); }
+html[data-theme="coquette"] .gender-legend .gl { border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface-2); }
+html[data-theme="coquette"] .gender-legend .gl .gl-dot { border-radius: 50%; }
+
+/* ---------- 게이지 ---------- */
+html[data-theme="coquette"] .bar { height: 9px; border-radius: 999px; background: #f8e6ea; margin-top: 8px; }
+html[data-theme="coquette"] .bar > i {
+  border-radius: 999px;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .32) 0 6px, transparent 6px 12px), linear-gradient(90deg, #f2b3c3, #be5f7b);
+}
+html[data-theme="coquette"] .bar.thin { height: 6px; margin: 4px 0 10px; }
+html[data-theme="coquette"] .lw-bar, html[data-theme="coquette"] .roadmap-bar, html[data-theme="coquette"] .dt-sim-bar { border-radius: 999px; background: #f8e6ea; }
+html[data-theme="coquette"] .lw-bar > i, html[data-theme="coquette"] .dt-sim-bar i { border-radius: 999px; background: linear-gradient(90deg, #f2b3c3, #be5f7b); }
+
+/* ---------- 세그먼트 · 스크롤 탭 · 언어 바 ---------- */
+html[data-theme="coquette"] .segmented { background: #fbedf1; border-radius: 999px; padding: 3px; gap: 2px; }
+html[data-theme="coquette"] .segmented button { border-radius: 999px; color: #7a6569; font-size: 12px; }
+html[data-theme="coquette"] .segmented button.on { background: #fff; color: var(--berry); box-shadow: inset 0 0 0 1px #f2c3cf, 0 4px 10px -8px rgba(184, 92, 121, .5); font-weight: 800; }
+html[data-theme="coquette"] .seg-btn { border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 4px 10px -8px rgba(184, 92, 121, .35); }
+html[data-theme="coquette"] .seg-btn.on { border-color: transparent; background: linear-gradient(180deg, #b85775, #a34866); color: #fff; box-shadow: 0 8px 16px -10px rgba(168, 75, 105, .65); }
+html[data-theme="coquette"] .seg-btn.on .seg-title { color: #fff; }
+html[data-theme="coquette"] .seg-btn.on .seg-sub { color: rgba(255, 255, 255, .84); }
+html[data-theme="coquette"] .lang-bar { gap: 6px; padding: 4px 2px 12px; }
+html[data-theme="coquette"] .lang-pill { border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #7a6569; padding: 6px 12px; font-size: 12px; box-shadow: 0 4px 10px -8px rgba(184, 92, 121, .35); }
+html[data-theme="coquette"] .lang-pill .lp-code { font-family: var(--font-sans); font-size: 10px; font-weight: 800; letter-spacing: .06em; }
+html[data-theme="coquette"] .lang-pill.on { background: linear-gradient(180deg, #b85775, #a34866); border-color: transparent; color: #fff; }
+html[data-theme="coquette"] .lang-note { font-size: 10.5px; color: var(--muted); }
+
+/* ---------- LUA 컴패니언 ---------- */
+html[data-theme="coquette"] .lua-card {
+  position: relative; align-items: center; gap: 14px;
+  padding: 18px 16px 16px; margin-bottom: 14px;
+  border: 1px solid #f4d3dc; border-radius: 26px;
+  background:
+    radial-gradient(circle at 4px 4px, rgba(240, 181, 196, .38) 1.5px, transparent 1.85px) 0 0 / 14px 14px,
+    linear-gradient(135deg, #fff7f9, #fde9ee 58%, #fcf0e7);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+html[data-theme="coquette"] .lua-card::before { display: none; }
+html[data-theme="coquette"] .lua-card.lua-praise { border-color: #f0b5c4; }
+html[data-theme="coquette"] .lua-card.lua-remind { border-color: #f3d2b5; }
+html[data-theme="coquette"] .lua-card.lua-praise .lua-avatar { border-color: var(--blush-2); }
+html[data-theme="coquette"] .lua-card.lua-remind .lua-avatar { border-color: #efb3c4; }
+html[data-theme="coquette"] .lua-avatar,
+html[data-theme="coquette"] .lua-avatar.big {
+  position: relative; width: 94px; height: 94px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fff, #fce3ea 70%, #f6cbd7);
+  border: 2px dashed #efb3c4; box-shadow: 0 6px 14px -10px rgba(184, 92, 121, .5); overflow: visible;
+}
+html[data-theme="coquette"] .lua-avatar.big { width: 124px; height: 124px; }
+html[data-theme="coquette"] .lua-avatar img {
+  position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; border: 0;
+  filter: drop-shadow(0 8px 8px rgba(184, 92, 121, .18));
+  animation: coqLuaFloat 4.4s ease-in-out infinite;
+}
+@keyframes coqLuaFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+html[data-theme="coquette"] .lua-name { font-size: 11.5px; gap: 6px; color: #8a7278; }
+html[data-theme="coquette"] .lua-name b { font-family: var(--font-script); font-size: 17px; letter-spacing: 0; font-weight: 400; color: var(--berry); }
+html[data-theme="coquette"] .lua-mood-chip { border-radius: 999px; border: 1px solid transparent; background: #fff; color: #8e4360; font-size: 9.5px; padding: 2px 8px; box-shadow: 0 2px 5px -4px rgba(184, 92, 121, .5); }
+html[data-theme="coquette"] .lua-line { font-size: 14px; font-weight: 700; line-height: 1.55; margin: 4px 0 8px; color: #4a3d40; }
+html[data-theme="coquette"] .lua-meta { gap: 5px; }
+html[data-theme="coquette"] .lua-pill { border-radius: 999px; border: 1px solid #f4d3dc; background: #fff; font-size: 10px; padding: 3px 9px; color: #7a6569; }
+html[data-theme="coquette"] .lua-pill.level { background: linear-gradient(180deg, #b85775, #a34866); border-color: transparent; color: #fff; font-weight: 700; }
+html[data-theme="coquette"] .lua-xp-cap { font-size: 10.5px; color: #6e555c; }
+
+/* ---------- 학습 로드맵 + 동심원 진행률 링 ---------- */
+html[data-theme="coquette"] .butter-ring { flex: none; width: 104px; height: 104px; display: grid; place-items: center; }
+html[data-theme="coquette"] .concentric-ring { display: block; overflow: visible; }
+html[data-theme="coquette"] .concentric-ring .cr-top { font-family: var(--font-serif-coq); font-size: 18px; font-weight: 700; fill: var(--berry); }
+html[data-theme="coquette"] .concentric-ring .cr-bot { font-family: var(--font-sans); font-size: 9px; font-weight: 600; fill: var(--muted); }
+html[data-theme="coquette"] .ring-legend { display: flex; flex-wrap: wrap; gap: 5px 6px; margin: 8px 0 6px; }
+html[data-theme="coquette"] .ring-legend .rl-item { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; color: #7a6569; background: #fff; border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+html[data-theme="coquette"] .ring-legend .rl-item i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+html[data-theme="coquette"] .ring-legend .rl-item b { color: #7e4356; font-weight: 800; }
+html[data-theme="coquette"] .roadmap-card { padding: 16px 14px 14px; }
+html[data-theme="coquette"] .roadmap-head { align-items: center; gap: 10px; }
+html[data-theme="coquette"] .roadmap-track { gap: 8px; margin: 12px 0 6px; }
+html[data-theme="coquette"] .roadmap-step { border-radius: 18px; border: 1.5px solid transparent; color: #7a6569; padding: 10px 4px 9px; min-height: 92px; }
+html[data-theme="coquette"] .roadmap-step:nth-child(1) { background: radial-gradient(circle at 4px 4px, rgba(240, 181, 196, .40) 1.4px, transparent 1.75px) 0 0 / 12px 12px, #fceef1; }
+html[data-theme="coquette"] .roadmap-step:nth-child(2) { background: radial-gradient(circle at 4px 4px, rgba(240, 181, 196, .34) 1.4px, transparent 1.75px) 0 0 / 12px 12px, #fdf4e4; }
+html[data-theme="coquette"] .roadmap-step:nth-child(3) { background: radial-gradient(circle at 4px 4px, rgba(143, 183, 155, .38) 1.4px, transparent 1.75px) 0 0 / 12px 12px, #eef7f1; }
+html[data-theme="coquette"] .roadmap-step:nth-child(4) { background: radial-gradient(circle at 4px 4px, rgba(180, 150, 220, .34) 1.4px, transparent 1.75px) 0 0 / 12px 12px, #f4f0fb; }
+html[data-theme="coquette"] .roadmap-step.on { border-color: var(--berry); background-color: #fff; box-shadow: 0 8px 18px -10px rgba(168, 75, 105, .45); }
+html[data-theme="coquette"] .roadmap-dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: #7a6569; font-family: var(--font-sans); font-size: 10px; font-weight: 800; }
+html[data-theme="coquette"] .roadmap-step.on .roadmap-dot { background: linear-gradient(180deg, #b85775, #a34866); color: #fff; border-color: transparent; }
+html[data-theme="coquette"] .roadmap-step.done .roadmap-dot { background: #8fb79b; color: #fff; border-color: #8fb79b; }
+html[data-theme="coquette"] .roadmap-label { font-family: var(--font-serif-coq); font-size: 16px; font-weight: 700; letter-spacing: .01em; color: #4a3d40; }
+html[data-theme="coquette"] .roadmap-step.on .roadmap-label { color: var(--berry); }
+html[data-theme="coquette"] .roadmap-name { font-size: 10px; }
+html[data-theme="coquette"] .roadmap-bar { height: 4px; background: rgba(168, 75, 105, .12); margin-top: 4px; }
+html[data-theme="coquette"] .roadmap-bar i { background: linear-gradient(90deg, #f2b3c3, #be5f7b); }
+html[data-theme="coquette"] .roadmap-count { font-family: var(--font-sans); font-size: 9.5px; }
+html[data-theme="coquette"] .roadmap-detail { font-size: 11.5px; }
+html[data-theme="coquette"] .roadmap-advice { border-radius: 18px; border: 1px dashed #efb3c4; background: #fde9ee; padding: 10px 12px; gap: 10px; }
+html[data-theme="coquette"] .roadmap-advice-lua { border-radius: 0; box-shadow: none; background: transparent; object-fit: contain; }
+html[data-theme="coquette"] .roadmap-advice-main b { color: var(--berry); }
+
+/* ---------- 오늘 홈 ---------- */
+html[data-theme="coquette"] .hello { padding: 16px 4px 12px; }
+html[data-theme="coquette"] .streak-badge {
+  position: relative; width: 78px; height: 78px; border: 2px dashed #efb3c4; background: #fff;
+  box-shadow: 0 10px 20px -14px rgba(184, 92, 121, .55);
+}
+html[data-theme="coquette"] .streak-badge::before {
+  content: "♥"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  background: var(--bg); padding: 0 5px; font-size: 11px; line-height: 1.2; color: #e0849c;
+}
+html[data-theme="coquette"] .streak-num { font-family: var(--font-serif-coq); font-size: 30px; font-weight: 700; color: var(--berry); }
+html[data-theme="coquette"] .streak-label { font-size: 10px; color: var(--muted); }
+html[data-theme="coquette"] .hero-card { padding: 18px 16px 16px; }
+html[data-theme="coquette"] .ring {
+  width: 68px; height: 68px;
+  background: conic-gradient(var(--rose) calc(var(--p) * 1%), #f8e6ea 0);
+  box-shadow: 0 0 0 4px #fdf0f3;
+}
+html[data-theme="coquette"] .ring-in { width: 52px; height: 52px; background: #fff; }
+html[data-theme="coquette"] .ring-in b { font-family: var(--font-serif-coq); font-size: 17px; font-weight: 700; color: var(--berry); }
+html[data-theme="coquette"] .ring-in span { font-size: 8.5px; letter-spacing: .1em; }
+html[data-theme="coquette"] .steps { gap: 8px; }
+html[data-theme="coquette"] .step { border-radius: 18px; background: #fdf4f6; border: 1px solid #f8e4e9; padding: 11px 12px; }
+html[data-theme="coquette"] .step-no { width: 28px; height: 28px; border-radius: 50%; background: #fce0e8; color: var(--berry); font-family: var(--font-serif-coq); font-size: 15px; font-weight: 700; }
+html[data-theme="coquette"] .step.done .step-no { background: var(--mint); color: #3f6650; }
+html[data-theme="coquette"] .step-title { font-size: 13.5px; }
+html[data-theme="coquette"] .step-desc { font-size: 11.5px; }
+html[data-theme="coquette"] .step.done { opacity: .68; }
+html[data-theme="coquette"] .drill-hub-btn { border: 1px solid transparent; border-radius: 18px; padding: 12px 13px; min-height: 66px; }
+html[data-theme="coquette"] .drill-hub-btn:nth-child(1) { background: radial-gradient(circle at 4px 4px, rgba(240, 181, 196, .42) 1.4px, transparent 1.75px) 0 0 / 12px 12px, #fceef1; }
+html[data-theme="coquette"] .drill-hub-btn:nth-child(2) { background: radial-gradient(circle at 4px 4px, rgba(230, 178, 122, .36) 1.4px, transparent 1.75px) 0 0 / 12px 12px, #fdf5e6; }
+html[data-theme="coquette"] .drill-hub-btn:nth-child(3) { background: radial-gradient(circle at 4px 4px, rgba(143, 183, 155, .38) 1.4px, transparent 1.75px) 0 0 / 12px 12px, #eef7f1; }
+html[data-theme="coquette"] .drill-hub-btn:nth-child(4) { background: radial-gradient(circle at 4px 4px, rgba(180, 150, 220, .34) 1.4px, transparent 1.75px) 0 0 / 12px 12px, #f4f0fb; }
+html[data-theme="coquette"] .drill-hub-btn b { font-size: 13px; color: #5a3b45; }
+html[data-theme="coquette"] .drill-hub-btn small { font-size: 10.5px; color: #7a6569; }
+html[data-theme="coquette"] .plan-day-bar { border-radius: 8px; background: #f8e6ea; border: 0; }
+html[data-theme="coquette"] .plan-day-bar i { border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #f2b3c3, #c4677f); }
+html[data-theme="coquette"] .plan-day.met .plan-day-bar { border: 1.5px solid #8fb79b; }
+html[data-theme="coquette"] .plan-day.today .plan-day-label { color: var(--berry); }
+html[data-theme="coquette"] .milestone-item { border-radius: 16px; background: #fdf4f6; border: 1px solid transparent; }
+html[data-theme="coquette"] .milestone-item .ms-check { border: 1.5px solid #efc3cf; background: #fff; }
+html[data-theme="coquette"] .milestone-item.done .ms-check { background: #8fb79b; border-color: #8fb79b; color: #fff; }
+html[data-theme="coquette"] .quest-item { border-radius: 18px; background: #fffafb; border: 1px solid #f8e4e9; }
+html[data-theme="coquette"] .quest-item.done { border-color: var(--blush-2); }
+html[data-theme="coquette"] .quest-reward { border-radius: 999px; background: var(--butter); color: #72541a; font-family: var(--font-sans); }
+html[data-theme="coquette"] .stat-card { border-radius: 20px; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow); }
+html[data-theme="coquette"] .stat-num { font-family: var(--font-serif-coq); font-size: 25px; font-weight: 700; color: var(--berry); }
+html[data-theme="coquette"] .stat-num small { font-family: var(--font-sans); font-size: 11px; color: var(--muted); }
+html[data-theme="coquette"] .stat-card:nth-child(3) .stat-num { font-family: var(--font-serif-coq); font-size: 17px; }
+html[data-theme="coquette"] .tip-card {
+  background: radial-gradient(circle at 4px 4px, rgba(240, 181, 196, .40) 1.4px, transparent 1.75px) 0 0 / 12px 12px, linear-gradient(180deg, #fdeef2, #fbe4ea);
+  border: 1.5px dashed #efb3c4; box-shadow: none;
+}
+html[data-theme="coquette"] .tip-card .card-title { background: #fff; border-color: #f4cfd8; }
+
+/* ---------- 복습 ---------- */
+html[data-theme="coquette"] .review-card { border-radius: 26px; }
+html[data-theme="coquette"] .review-word { font-family: var(--font-serif-coq); font-weight: 700; }
+html[data-theme="coquette"] .meaning { font-size: 21px; }
+html[data-theme="coquette"] .example-box { border-radius: 16px; background: var(--surface-2); }
+html[data-theme="coquette"] .meta-item { border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface-2); }
+html[data-theme="coquette"] .rate-btn { border-radius: 20px; border: 1.5px solid var(--line); background: #fff; }
+html[data-theme="coquette"] .rate-btn.again { border-color: #ecc9a3; background: #fdf5ec; }
+html[data-theme="coquette"] .rate-btn.good { border-color: var(--blush-2); background: #fdf0f3; }
+html[data-theme="coquette"] .rate-btn.easy { border-color: #a9cbb6; background: #eef7f2; }
+html[data-theme="coquette"] .rate-btn.again .rate-label { color: #9e6a2f; }
+html[data-theme="coquette"] .rate-btn.good .rate-label { color: var(--berry); }
+html[data-theme="coquette"] .rate-btn.easy .rate-label { color: #467760; }
+html[data-theme="coquette"] .done-stats > div { border-radius: 16px; background: var(--surface-2); }
+html[data-theme="coquette"] .done-stats b { font-family: var(--font-serif-coq); font-size: 24px; color: var(--berry); }
+html[data-theme="coquette"] .done-card h1 { font-size: 30px; }
+html[data-theme="coquette"] .done-lua img { border: 0; border-radius: 0; box-shadow: none; object-fit: contain; background: transparent; }
+
+/* ---------- 배우기 ---------- */
+html[data-theme="coquette"] .next-lesson { border-radius: 18px; background: #fde9ee; border: 1px dashed #efb3c4; }
+html[data-theme="coquette"] .next-lesson.done { background: var(--surface-2); border-style: solid; border-color: var(--line); }
+html[data-theme="coquette"] .next-label { font-family: var(--font-sans); color: #8e4360; }
+html[data-theme="coquette"] .chapter-title { font-family: var(--font-serif-coq); font-size: 16px; font-weight: 700; letter-spacing: .01em; color: #7e4356; border-bottom: 1px dashed var(--line); }
+html[data-theme="coquette"] .lesson-row { border-bottom: 1px solid var(--line-2); }
+html[data-theme="coquette"] .lesson-row.rec { border-radius: 16px; background: #fceef2; border-bottom-color: transparent; }
+html[data-theme="coquette"] .lesson-no { color: var(--berry); }
+html[data-theme="coquette"] .check { border-radius: 50%; border: 1.5px solid #efc3cf; background: #fff; }
+html[data-theme="coquette"] .check.on { background: linear-gradient(180deg, #cf6f8b, #b85775); border-color: transparent; }
+html[data-theme="coquette"] .lesson-ext { border-radius: 50%; border: 1px solid var(--line); }
+html[data-theme="coquette"] .source-card { background: var(--surface-2); box-shadow: none; }
+html[data-theme="coquette"] .source-row { border-radius: 14px; border: 1px solid var(--line-2); background: #fff; }
+html[data-theme="coquette"] .source-ico { background: var(--blush); color: #8e4360; }
+html[data-theme="coquette"] .a0-first-card { border: 1.5px dashed #efb3c4; }
+html[data-theme="coquette"] .a0-step { border-radius: 16px; background: #fdf4f6; border: 1px solid transparent; }
+html[data-theme="coquette"] .a0-step:active { transform: scale(.98); }
+html[data-theme="coquette"] .drill-launch { border-radius: 16px; background: var(--surface-2); border: 1px solid transparent; }
+html[data-theme="coquette"] .rule-item, html[data-theme="coquette"] .drill-explain { border-radius: 14px; background: var(--surface-2); }
+html[data-theme="coquette"] .ex-chip { border-radius: 999px; background: #fff; border: 1px solid var(--line-2); }
+html[data-theme="coquette"] .table-scroll { border-radius: 14px; border: 1px solid var(--line-2); }
+html[data-theme="coquette"] .order-token { border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+html[data-theme="coquette"] .order-token.built { background: var(--blush); border-color: transparent; color: #8e4360; }
+html[data-theme="coquette"] .order-answer { border-radius: 16px; border: 1.5px dashed var(--line); }
+html[data-theme="coquette"] .lang-warn-note { border-radius: 16px; background: var(--blush); }
+html[data-theme="coquette"] .a0-pron-row, html[data-theme="coquette"] .wo-ex { border-radius: 12px; background: var(--surface-2); }
+
+/* ---------- 보관함 ---------- */
+html[data-theme="coquette"] .searchbar input { border: 1px solid var(--line); border-radius: 999px; background: #fff; padding: 10px 42px 10px 16px; box-shadow: var(--shadow); }
+html[data-theme="coquette"] .searchbar input:focus { border-color: var(--blush-2); }
+html[data-theme="coquette"] .word-row { border-radius: 18px; border: 1px solid var(--line); background: #fff; box-shadow: none; min-height: 60px; padding: 10px 12px; }
+html[data-theme="coquette"] .word-row:active { transform: scale(.99); background: var(--surface-2); }
+html[data-theme="coquette"] .word-head { font-size: 14.5px; }
+html[data-theme="coquette"] .word-meaning { font-size: 12px; }
+html[data-theme="coquette"] .word-roman, html[data-theme="coquette"] .detail-roman, html[data-theme="coquette"] .sentence-roman, html[data-theme="coquette"] .review-roman, html[data-theme="coquette"] .shadow-roman { font-family: var(--font-mono); font-size: 10.5px; color: var(--berry); }
+html[data-theme="coquette"] .sentence-card { border-radius: 18px; border: 1px solid var(--line); background: #fff; box-shadow: none; }
+html[data-theme="coquette"] .sentence-body { border-top: 1px solid var(--line-2); }
+html[data-theme="coquette"] .tip-line { border-radius: 12px; background: var(--surface-2); }
+html[data-theme="coquette"] .q-opt { border-radius: 18px; border: 1.5px solid var(--line); background: #fff; }
+html[data-theme="coquette"] .q-opt.right { border-color: #8fb79b; background: #eef7f2; }
+html[data-theme="coquette"] .q-opt.wrong { border-color: #d08b8f; background: #fbeef0; }
+html[data-theme="coquette"] .q-prompt { font-family: var(--font-serif-coq); font-weight: 700; }
+html[data-theme="coquette"] .quiz-start h3, html[data-theme="coquette"] .quiz-done h3, html[data-theme="coquette"] .drill-start-card h3 { font-family: var(--font-serif-coq); font-weight: 700; font-size: 22px; }
+html[data-theme="coquette"] .quiz-icon { color: var(--berry); }
+html[data-theme="coquette"] .fsrs-box { border-radius: 16px; background: var(--surface-2); }
+html[data-theme="coquette"] .fsrs-title { font-family: var(--font-sans); }
+html[data-theme="coquette"] .inline-input, html[data-theme="coquette"] .form-grid input, html[data-theme="coquette"] .form-grid select, html[data-theme="coquette"] .form-grid textarea,
+html[data-theme="coquette"] .mine-textarea, html[data-theme="coquette"] .mine-src, html[data-theme="coquette"] .mine-meaning, html[data-theme="coquette"] .mine-bulk, html[data-theme="coquette"] .mine-ex-input {
+  border-radius: 14px; border: 1px solid var(--line); background: #fff;
+}
+html[data-theme="coquette"] .check-chip { border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+html[data-theme="coquette"] .mine-sentence, html[data-theme="coquette"] .mine-token-row { border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface-2); }
+html[data-theme="coquette"] .empty-card { border-radius: 18px; border: 1px dashed var(--blush-2); background: #fffafb; }
+
+/* ---------- 말하기 ---------- */
+html[data-theme="coquette"] .scenario-card {
+  border-radius: 22px; border: 1px solid var(--line); background: #fff;
+  box-shadow: 0 12px 24px -18px rgba(184, 92, 121, .5); padding: 14px 14px 13px;
+  position: relative; overflow: hidden;
+}
+html[data-theme="coquette"] .scenario-card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: repeating-linear-gradient(180deg, #f2b3c3 0 6px, #fbe3e9 6px 12px);
+}
+html[data-theme="coquette"] .scenario-title { font-family: var(--font-serif-coq); font-size: 19px; font-weight: 700; }
+html[data-theme="coquette"] .role-switch { border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+html[data-theme="coquette"] .role-switch button { border-radius: 999px; }
+html[data-theme="coquette"] .role-switch button.on { background: linear-gradient(180deg, #b85775, #a34866); color: #fff; }
+html[data-theme="coquette"] .bubble { border-radius: 20px 20px 20px 6px; background: var(--surface-2); }
+html[data-theme="coquette"] .bubble-line { font-size: 15px; }
+html[data-theme="coquette"] .model-answer { border-radius: 18px; background: var(--blush); }
+html[data-theme="coquette"] .model-label { font-family: var(--font-sans); color: #8e4360; }
+html[data-theme="coquette"] .hidden-answer { border-radius: 16px; border: 1.5px dashed var(--blush-2); }
+html[data-theme="coquette"] .rubric-box { border-radius: 16px; background: var(--surface-2); }
+html[data-theme="coquette"] .timer-ring { border: 5px solid var(--blush); }
+html[data-theme="coquette"] .timer-ring span { font-family: var(--font-serif-coq); color: var(--berry); }
+html[data-theme="coquette"] .out-card { border-radius: 18px; border: 1px solid var(--line); background: #fff; }
+html[data-theme="coquette"] .pod-card { border-radius: 22px; }
+html[data-theme="coquette"] .pod-transcript { border-radius: 14px; background: var(--surface-2); }
+html[data-theme="coquette"] .shadow-studio { border-radius: 22px; border-color: var(--line); }
+html[data-theme="coquette"] .shadow-text { font-family: var(--font-serif-coq); font-weight: 700; }
+html[data-theme="coquette"] .shadow-line { border-radius: 18px; border: 1px solid var(--line); background: #fff; }
+html[data-theme="coquette"] .shadow-line.on { border-color: var(--blush-2); background: #fdf0f3; }
+html[data-theme="coquette"] .sh-speak-now { border-radius: 14px; background: var(--blush); color: #8e4360; }
+html[data-theme="coquette"] .countdown-big { font-family: var(--font-serif-coq); color: var(--berry); }
+html[data-theme="coquette"] .rec-fallback { border-radius: 14px; border: 1px dashed var(--blush-2); background: var(--surface-2); }
+
+/* ---------- 나 (쇼케이스 · 통계 · 테마) ---------- */
+html[data-theme="coquette"] .lua-showcase {
+  background:
+    radial-gradient(circle at 4px 4px, rgba(240, 181, 196, .36) 1.5px, transparent 1.85px) 0 0 / 14px 14px,
+    linear-gradient(135deg, #fff7f9, #fde9ee 58%, #fcf0e7);
+}
+html[data-theme="coquette"] .lua-showcase .lua-line { font-size: 14px; margin: 10px 0 8px; }
+html[data-theme="coquette"] .showcase { gap: 14px; }
+html[data-theme="coquette"] .showcase-level { font-family: var(--font-serif-coq); font-size: 24px; font-weight: 700; color: var(--berry); }
+html[data-theme="coquette"] .showcase-level b { font-weight: 700; }
+html[data-theme="coquette"] .showcase-cap { font-size: 11px; }
+html[data-theme="coquette"] .costume-item { border-radius: 18px; background: #fdf4f6; border: 1.5px solid transparent; }
+html[data-theme="coquette"] .costume-item.equipped { border-color: var(--berry); background: var(--blush); }
+html[data-theme="coquette"] .costume-icon { background: #fff; border: 1px solid var(--line-2); }
+html[data-theme="coquette"] .badge-cell { border-radius: 18px; background: #fdf4f6; border: 1px solid transparent; }
+html[data-theme="coquette"] .badge-cell.earned { border-color: var(--blush-2); background: #fdf0f3; }
+html[data-theme="coquette"] .report-grid > div { border-radius: 16px; background: var(--surface-2); }
+html[data-theme="coquette"] .report-grid b { font-family: var(--font-serif-coq); font-size: 22px; font-weight: 700; color: var(--berry); }
+html[data-theme="coquette"] .week-bar { border-radius: 8px; background: #f8e6ea; }
+html[data-theme="coquette"] .week-bar > i { border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #f2b3c3, #c4677f); }
+html[data-theme="coquette"] .week-col.today .week-bar { outline: 1.5px solid var(--berry); }
+html[data-theme="coquette"] .rating-bars .rb { border-radius: 999px; background: #f8e6ea; }
+html[data-theme="coquette"] .rating-bars .rb > i { border-radius: 999px; opacity: .55; }
+html[data-theme="coquette"] .lang-week-row { font-size: 11px; }
+html[data-theme="coquette"] .lw-code { font-family: var(--font-sans); font-weight: 700; }
+html[data-theme="coquette"] .sub-title { font-family: var(--font-serif-coq); font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #7e4356; }
+html[data-theme="coquette"] .sub-block { border-top: 1px solid var(--line-2); }
+html[data-theme="coquette"] .hm-cell { border-radius: 7px; background: #fbf1f3; border: 1px solid var(--line-2); }
+html[data-theme="coquette"] .hm-cell.lv-1 { background: #fbe3e9; border-color: #f6d3dc; }
+html[data-theme="coquette"] .hm-cell.lv-2 { background: #f3c2cf; border-color: transparent; }
+html[data-theme="coquette"] .hm-cell.lv-3 { background: #d2879c; border-color: transparent; }
+html[data-theme="coquette"] .hm-cell.lv-4 { background: var(--berry); border-color: transparent; }
+html[data-theme="coquette"] .heat-legend .hm-cell { border-radius: 3px; }
+html[data-theme="coquette"] .fc-bar { border-radius: 8px; background: #f8e6ea; border: 0; }
+html[data-theme="coquette"] .fc-bar i { border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #f2b3c3, #c4677f); }
+html[data-theme="coquette"] .fc-col.today .fc-bar { border: 1.5px solid var(--berry); }
+html[data-theme="coquette"] .fc-col.today .fc-label { color: var(--berry); }
+html[data-theme="coquette"] .weak-row { border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line-2); }
+html[data-theme="coquette"] .weak-rank { background: var(--blush); color: #8e4360; font-family: var(--font-sans); }
+html[data-theme="coquette"] .theme-grid { gap: 8px; }
+html[data-theme="coquette"] .theme-opt { border-radius: 18px; background: #fdf4f6; border: 1.5px solid transparent; padding: 11px 10px 12px; }
+html[data-theme="coquette"] .theme-opt.on { border-color: var(--berry); background: #fdeef2; }
+html[data-theme="coquette"] .theme-sw i { width: 16px; height: 16px; border: 1px solid rgba(168, 75, 105, .18); }
+html[data-theme="coquette"] .theme-name { font-size: 12px; }
+html[data-theme="coquette"] .theme-desc { font-size: 10px; }
+html[data-theme="coquette"] .attempt-row { border-bottom: 1px solid var(--line-2); }
+html[data-theme="coquette"] .backup-actions .btn { flex: 1; }
+
+/* ---------- 드릴 놀이터: Drops · Cloze · 받아쓰기 · 리더 ---------- */
+html[data-theme="coquette"] .drops-start, html[data-theme="coquette"] .cloze-start, html[data-theme="coquette"] .dict-start, html[data-theme="coquette"] .drops-done { border-radius: 26px; }
+html[data-theme="coquette"] .drops-start h3, html[data-theme="coquette"] .cloze-start h3, html[data-theme="coquette"] .dict-start h3, html[data-theme="coquette"] .drops-done h3 { font-family: var(--font-serif-coq); font-weight: 700; font-size: 22px; }
+html[data-theme="coquette"] .drops-rule { border-radius: 14px; background: var(--surface-2); }
+html[data-theme="coquette"] .drops-rule .dr-ico { border-radius: 50%; background: #fff; }
+html[data-theme="coquette"] .drops-timer { font-family: var(--font-serif-coq); font-size: 24px; font-weight: 700; }
+html[data-theme="coquette"] .drops-combo { border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface-2); }
+html[data-theme="coquette"] .drops-combo.hot { background: linear-gradient(180deg, #b85775, #a34866); color: #fff; border-color: transparent; }
+html[data-theme="coquette"] .drops-card { border-radius: 28px; border: 1.5px solid var(--line); background: #fff; box-shadow: 0 16px 32px -20px rgba(168, 75, 105, .5); }
+html[data-theme="coquette"] .drops-card.will-know { border-color: #8fb79b; box-shadow: 0 0 0 2px rgba(143, 183, 155, .35); }
+html[data-theme="coquette"] .drops-card.will-unknown { border-color: #d08b8f; box-shadow: 0 0 0 2px rgba(208, 139, 143, .35); }
+html[data-theme="coquette"] .drops-word { font-family: var(--font-serif-coq); font-weight: 700; }
+html[data-theme="coquette"] .drops-meaning { border-radius: 14px; background: var(--surface-2); }
+html[data-theme="coquette"] .drops-btn { border-radius: 22px; border: 1.5px solid var(--line); background: var(--surface-2); }
+html[data-theme="coquette"] .drops-btn.unknown { background: #fbeef0; color: #a8565e; border-color: #edc9cd; }
+html[data-theme="coquette"] .drops-btn.known { background: #eef7f2; color: #467760; border-color: #c4decf; }
+html[data-theme="coquette"] .cloze-full { border-radius: 16px; background: var(--surface-2); }
+html[data-theme="coquette"] .cloze-prompt { font-size: 21px; }
+html[data-theme="coquette"] .dt-token { border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+html[data-theme="coquette"] .dt-token.built { background: var(--blush); border-color: transparent; color: #8e4360; }
+html[data-theme="coquette"] .dt-built { border-radius: 16px; border: 1.5px dashed var(--blush-2); }
+html[data-theme="coquette"] .dt-input { border-radius: 16px; border: 1.5px solid var(--line); background: #fff; }
+html[data-theme="coquette"] .dt-wrong-row { border-radius: 14px; background: var(--surface-2); }
+html[data-theme="coquette"] .rd-story-card { border-radius: 20px; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow); }
+html[data-theme="coquette"] .rd-story-title { font-family: var(--font-serif-coq); font-size: 19px; font-weight: 700; }
+html[data-theme="coquette"] .rd-title { font-family: var(--font-serif-coq); font-weight: 700; }
+html[data-theme="coquette"] .rd-sent { border-radius: 16px; background: var(--surface-2); }
+html[data-theme="coquette"] .rd-popup { border-radius: 26px 26px 0 0; border-top: 1px solid var(--line); background: #fff; }
+html[data-theme="coquette"] .rd-popup-word { font-family: var(--font-serif-coq); font-weight: 700; }
+html[data-theme="coquette"] .rd-popup-ex { border-radius: 14px; background: var(--surface-2); }
+html[data-theme="coquette"] .rd-popup-backdrop { background: rgba(74, 61, 64, .35); backdrop-filter: blur(4px); }
+
+/* ---------- 토스트 · 모달 ---------- */
+html[data-theme="coquette"] .toast { border-radius: 999px; background: linear-gradient(180deg, #a8506b, #94405c); color: #fff; font-weight: 600; padding: 11px 18px; box-shadow: 0 16px 30px -14px rgba(148, 64, 92, .6); }
+html[data-theme="coquette"] .toast.toast-warn { background: #b07a35; color: #fff; }
+html[data-theme="coquette"] .modal-backdrop { background: rgba(74, 61, 64, .35); backdrop-filter: blur(4px); }
+html[data-theme="coquette"] .modal { border-radius: 28px 28px 0 0; border: 1px solid var(--line); border-bottom: 0; background: #fff; box-shadow: 0 -12px 40px -22px rgba(168, 75, 105, .5); }
+html[data-theme="coquette"] .modal-head h3 { font-family: var(--font-serif-coq); font-size: 21px; font-weight: 700; }
+@media (min-width: 700px) {
+  html[data-theme="coquette"] .modal { border-radius: 26px; border-bottom: 1px solid var(--line); }
+}
+html[data-theme="coquette"] .boot-loading { font-family: var(--font-sans); }
+html[data-theme="coquette"] .boot-mark { border-radius: 50%; background: radial-gradient(circle at 35% 28%, #f7b9c9, #e589a4 70%); color: #fff; font-family: var(--font-script); font-size: 30px; }
+
+/* ---------- 데스크톱 레이스 사이드 밴드 (IMG_2678 무드) ---------- */
+@media (min-width: 1100px) {
+  html[data-theme="coquette"] body::before,
+  html[data-theme="coquette"] body::after {
+    content: ""; position: fixed; top: 0; bottom: 0; width: 30px; z-index: -1; pointer-events: none; opacity: .75;
+    background:
+      radial-gradient(circle at 15px 15px, transparent 10px, rgba(240, 181, 196, .55) 10.5px 12px, transparent 12.5px) 0 0 / 30px 30px repeat-y,
+      repeating-linear-gradient(90deg, rgba(240, 181, 196, .16) 0 1px, transparent 1px 15px);
+  }
+  html[data-theme="coquette"] body::before { left: 0; }
+  html[data-theme="coquette"] body::after { right: 0; }
+}
+
+/* 좁은 화면 탑바: 워드마크·날짜 알약 축소, 리본 숨김 (한 줄 유지) */
+@media (max-width: 560px) {
+  html[data-theme="coquette"] .topbar { padding-left: 12px; padding-right: 8px; gap: 6px; }
+  html[data-theme="coquette"] .brand { gap: 7px; }
+  html[data-theme="coquette"] .brand-mark { width: 30px; height: 30px; font-size: 19px; }
+  html[data-theme="coquette"] .brand-text b { font-size: 22px; }
+  html[data-theme="coquette"] .brand-text small { font-size: 11.5px; }
+  html[data-theme="coquette"] .top-right::before { display: none; }
+  html[data-theme="coquette"] .top-date { font-size: 10.5px; padding: 2px 8px; }
+  html[data-theme="coquette"] .top-right .icon-btn { width: 33px; height: 33px; }
+  html[data-theme="coquette"] .top-right .icon-btn svg { width: 18px; height: 18px; }
+}
+
+/* 아주 좁은 화면 보정 */
+@media (max-width: 360px) {
+  html[data-theme="coquette"] .theme-grid { grid-template-columns: 1fr; }
+  html[data-theme="coquette"] .theme-grid .theme-opt:last-child:nth-child(odd) { grid-column: auto; }
+  html[data-theme="coquette"] .theme-opt { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  html[data-theme="coquette"] .theme-name { flex: 1 1 auto; }
+  html[data-theme="coquette"] .theme-desc { flex: 1 1 100%; }
+  html[data-theme="coquette"] .lua-avatar { width: 80px; height: 80px; }
+  html[data-theme="coquette"] .lua-avatar.big { width: 104px; height: 104px; }
+  html[data-theme="coquette"] .butter-ring { width: 88px; height: 88px; }
+  html[data-theme="coquette"] .concentric-ring { width: 88px; height: 88px; }
+  html[data-theme="coquette"] .stat-num { font-size: 21px; }
+  html[data-theme="coquette"] .tab-label { font-size: 9px; }
+  html[data-theme="coquette"] .roadmap-step { min-height: 88px; }
+  html[data-theme="coquette"] .top-date { display: none; }
+  html[data-theme="coquette"] .top-right::before { display: none; }
 }

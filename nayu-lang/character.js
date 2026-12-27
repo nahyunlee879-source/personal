@@ -53,10 +53,12 @@ export function isPixelTheme() {
   catch (e) { return false; }
 }
 
-/** v2.4: 지금 화면 테마가 버터크림(butter)인지 — butter에선 투명 컷아웃 3D 루아 */
+/** v2.4~: 지금 화면 테마가 투명 컷아웃 3D 루아(assets/lua_butter)를 쓰는지 — butter · v2.5 coquette */
 export function isButterTheme() {
-  try { return typeof document !== 'undefined' && document.documentElement.dataset.theme === 'butter'; }
-  catch (e) { return false; }
+  try {
+    const t = typeof document !== 'undefined' && document.documentElement.dataset.theme;
+    return t === 'butter' || t === 'coquette';
+  } catch (e) { return false; }
 }
 
 /** 테마별 루아 이미지 경로: pixel → lua_pixel · butter → lua_butter · 그 외 → lua(3D 클레이) */

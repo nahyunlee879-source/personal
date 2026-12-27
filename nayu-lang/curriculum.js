@@ -5,7 +5,7 @@
  * - 레벨별 카드 진행률 · 오늘의 시나리오 레벨 매칭 · 로드맵 바 HTML.
  * ============================================================ */
 import { commit } from './store.js';
-import { isButterTheme, concentricRingSvg, RING_COLORS } from './butter.js';
+import { isRingTheme, concentricRingSvg, RING_COLORS } from './butter.js';
 
 export const ROADMAP = [
   { id: 'A0', label: 'A0 입문', name: '입문', desc: '발음·인사·숫자' },
@@ -113,8 +113,8 @@ export function roadmapHtml(state, lang) {
     : curPct >= NEXT_STAGE_PCT
       ? (next ? `지금 ${curPct}% — 다음 단계 ${next.id} ${next.name} 준비 완료!` : `지금 ${curPct}% — 로드맵 마지막 단계까지 쌓았어요.`)
       : `카드 ${NEXT_STAGE_PCT}% 학습하면 다음 단계를 제안할게 · 지금 ${curPct}% (${remainPct}%p 남음)`;
-  // v2.4 butter 테마: 동심원 진행률 링(A0·A0+·A1·A2) + 범례. 다른 테마는 기존 숫자 그대로.
-  const butter = isButterTheme();
+  // v2.4 butter · v2.5 coquette 테마: 동심원 진행률 링(A0·A0+·A1·A2) + 범례. 다른 테마는 기존 숫자 그대로.
+  const butter = isRingTheme();
   const cefrRings = stages.map((s, i) => ({ label: s.id, pct: s.pct, color: RING_COLORS.cefr[i % RING_COLORS.cefr.length] }));
 
   return `

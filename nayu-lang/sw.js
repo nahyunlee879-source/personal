@@ -1,5 +1,5 @@
 /* ============================================================
- * sw.js — NAYU Lang v2.4.0 서비스 워커 (오프라인 앱 셸 + 시드·리더 캐시 + 3D·버터 컷아웃·픽셀 루아·폰트 에셋)
+ * sw.js — NAYU Lang v2.5.0 서비스 워커 (오프라인 앱 셸 + 시드·리더 캐시 + 3D·버터 컷아웃·픽셀 루아·폰트 에셋)
  * ------------------------------------------------------------
  * 전략
  *  - 앱 셸(HTML/CSS/JS/아이콘/manifest/seed/3D·버터·픽셀 루아 png/폰트): precache + stale-while-revalidate
@@ -8,7 +8,7 @@
  *  - 외부 도메인(공식 콘텐츠 링크·오디오): 가로채지 않음
  * 버전 문자열을 올리면 activate에서 옛 캐시를 지운다.
  * ============================================================ */
-const VERSION = 'v2.4.0';
+const VERSION = 'v2.5.0';
 const CACHE = 'nayu-lang-' + VERSION;
 const SHELL = [
   './',
@@ -75,6 +75,7 @@ const SHELL = [
   './assets/fonts/PressStart2P.woff2',
   './assets/fonts/CormorantGaramond-SemiBold.woff2',
   './assets/fonts/CormorantGaramond-MediumItalic.woff2',
+  './assets/fonts/Parisienne-Regular.woff2',
   './audio/ep1.mp3',
   './audio/ep2.mp3',
   './audio/ep3.mp3',

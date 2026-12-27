@@ -13,10 +13,10 @@ import * as playView from './views/play.js';
 import * as meView from './views/me.js';
 
 const VIEWS = { today: todayView, review: reviewView, learn: learnView, library: libraryView, speak: speakView, play: playView, me: meView };
-const THEMES = ['butter', 'pixel', 'glass', 'pastel', 'editorial'];
-const THEME_LABEL = { butter: '버터크림', pixel: '픽셀 RPG', glass: '다크 글래스', pastel: '파스텔 카드', editorial: '미니멀 에디토리얼' };
-const THEME_COLOR = { butter: '#fdf8f0', pixel: '#1a162b', glass: '#12101c', pastel: '#fbf7f6', editorial: '#f6f2ea' };
-const DEFAULT_THEME = 'butter';
+const THEMES = ['coquette', 'butter', 'pixel', 'glass', 'pastel', 'editorial'];
+const THEME_LABEL = { coquette: '코게트 파스텔', butter: '버터크림', pixel: '픽셀 RPG', glass: '다크 글래스', pastel: '파스텔 카드', editorial: '미니멀 에디토리얼' };
+const THEME_COLOR = { coquette: '#fdf8f5', butter: '#fdf8f0', pixel: '#1a162b', glass: '#12101c', pastel: '#fbf7f6', editorial: '#f6f2ea' };
+const DEFAULT_THEME = 'coquette';
 const TABS = [
   ['today', '오늘', '#/today'],
   ['learn', '배우기', '#/learn'],
