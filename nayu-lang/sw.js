@@ -8,7 +8,7 @@
  *  - 외부 도메인(공식 콘텐츠 링크·오디오): 가로채지 않음
  * 버전 문자열을 올리면 activate에서 옛 캐시를 지운다.
  * ============================================================ */
-const VERSION = 'v3.0.0';
+const VERSION = 'v3.1.0';
 const CACHE = 'nayu-lang-' + VERSION;
 const SHELL = [
   './',
@@ -45,6 +45,7 @@ const SHELL = [
   './views/roadmap.js',
   './views/weak.js',
   './views/order.js',
+  './views/tdaf.js',
   './data/seed.json',
   './data/reader.json',
   './manifest.webmanifest',

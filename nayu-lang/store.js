@@ -17,7 +17,7 @@ import { toast } from './ui.js';
 import { freshRoutine, freshGoals, normalizeRoutine, normalizeGoals } from './routine.js';
 
 export const APP_ID = 'nayu-lang';
-export const APP_VERSION = '3.0.0';
+export const APP_VERSION = '3.1.0';
 export const STATE_VERSION = 8;
 export const LS_KEY = 'nayu.lang.v2.state';
 export const LANG_CODES = ['de', 'en', 'fr', 'zh'];

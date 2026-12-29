@@ -20,11 +20,12 @@ import * as sessionView from './views/session.js';
 import * as roadmapView from './views/roadmap.js';
 import * as weakView from './views/weak.js';
 import * as orderView from './views/order.js';
+import * as tdafView from './views/tdaf.js';
 import { mountShell, bindShell, railActiveName, tickTimerClocks } from './shell.js';
 
 const VIEWS = {
   today: todayView, review: reviewView, learn: learnView, library: libraryView, speak: speakView, play: playView, me: meView,
-  session: sessionView, roadmap: roadmapView, weak: weakView, order: orderView
+  session: sessionView, roadmap: roadmapView, weak: weakView, order: orderView, tdaf: tdafView
 };
 const THEMES = ['coquette', 'butter', 'pixel', 'glass', 'pastel', 'editorial'];
 const THEME_LABEL = { coquette: '코게트 파스텔', butter: '버터크림', pixel: '픽셀 RPG', glass: '다크 글래스', pastel: '파스텔 카드', editorial: '미니멀 에디토리얼' };

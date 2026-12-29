@@ -125,6 +125,7 @@ export function render(ctx) {
           <div class="atelier-ddays" aria-label="중요한 일정">
             <a class="dday-chip" href="#/roadmap">${esc(info.short)} A1 완료 <b>${esc(ddayLabel(goals.a1, today))}</b></a>
             <a class="dday-chip soft" href="#/roadmap">${esc(info.short)} C1 도전 <b>${esc(ddayLabel(goals.c1, today))}</b></a>
+            <a class="dday-chip" href="#/tdaf">🇩🇪 TestDaF 1차 <b>${esc(ddayLabel('2028-02-01', today))}</b></a>
             <a class="dday-chip ghost" href="#/review">복습 대기 <b>${dc.totalDue}장</b></a>
           </div>
         </div>

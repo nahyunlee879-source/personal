@@ -27,12 +27,13 @@ const MORE = [
   ['session3', '⚡', '바쁜 날 3분', '#/session?mode=3'],
   ['roadmap', '🗺', '경로 지도', '#/roadmap'],
   ['weak', '🔁', '오답 보충', '#/weak'],
-  ['order', '🧩', '어순 빌더', '#/order']
+  ['order', '🧩', '어순 빌더', '#/order'],
+  ['tdaf', '🇩🇪', 'TestDaF 15M', '#/tdaf']
 ];
 
 /** 라우트 이름 → 레일/탭에서 강조할 상위 이름 */
 export function railActiveName(routeName) {
-  if (routeName === 'play' || routeName === 'roadmap' || routeName === 'order') return 'learn';
+  if (routeName === 'play' || routeName === 'roadmap' || routeName === 'order' || routeName === 'tdaf') return 'learn';
   if (routeName === 'session' || routeName === 'weak' || routeName === 'review') return 'today';
   return TABS.some((t) => t[0] === routeName) ? routeName : 'today';
 }

@@ -115,6 +115,12 @@ export function render(ctx) {
     </section>
     ${langBarHtml(state)}
 
+    <a class="card tdaf-entry" href="#/tdaf" aria-label="TestDaF 15개월 로드맵 열기">
+      <span class="tdaf-entry-ico" aria-hidden="true">🇩🇪</span>
+      <span class="tdaf-entry-main"><b>TestDaF 15개월 로드맵</b><small>2027-01-04 시작 · A0 → 4×4 · 게이트 3개 · 6개 대학 인정표 · 주간 16h 트래커</small></span>
+      <span class="tdaf-entry-arrow" aria-hidden="true">›</span>
+    </a>
+
     <section class="card dday-card" id="ddayCard">
       <div class="dday-head">
         <h2 class="card-title">목표 D-day <span class="mini-chip domain">${esc(info.short)}</span></h2>
